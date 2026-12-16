@@ -140,6 +140,7 @@ input,select,textarea,option{color:var(--ink);background-color:var(--panel)}inpu
 .msgl{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;overscroll-behavior:contain}.msr:not(.done){background:linear-gradient(90deg,rgba(73,79,223,.08),transparent);margin:0 -8px;padding:10px 8px;border-radius:10px}.msr.done p{opacity:.75}.msok{opacity:.6;font-size:12px}
 .msgbar1{display:flex;align-items:center;gap:6px;width:100%;height:38px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;margin-bottom:10px;font:inherit;text-align:left;overflow:hidden}.msgbar1.un{border-color:var(--acc,#494fdf)}.mb1{font-size:14px;flex:none}.mbn{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--acc,#494fdf);flex:none}.msgbar1 .nw{margin-left:0;flex:none;font-size:11px;padding:0 6px}.mbt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;opacity:.8}.mba{flex:none;opacity:.6;font-size:16px}
 .fsz{flex:none;height:34px;min-width:34px;border-radius:999px;border:1px solid var(--line);background:var(--off,var(--panel));color:var(--ink);font:inherit;font-weight:700;font-size:15px;margin-left:8px;padding:0 6px}.fsz small{font-size:11px}.fsz.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.thp{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--off,var(--panel));border:1px solid var(--line);flex:none;margin-left:6px}.thp button{width:32px;height:28px;border-radius:999px;border:0;background:none;color:var(--mute);display:grid;place-items:center;padding:0}.thp button.on{background:var(--ink);color:var(--bg)}.bell{position:relative;flex:none;width:36px;height:36px;border:0;background:none;color:var(--ink);display:grid;place-items:center;padding:0;margin-left:4px;border-radius:999px}.bell.on{background:var(--accs)}.bell i{position:absolute;top:1px;right:0;min-width:17px;height:17px;border-radius:999px;background:#e23b4a;color:#fff;font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;box-sizing:border-box;border:2px solid var(--bg)}@media(max-width:380px){.who{font-size:12px}.who b{display:none}}
+.ring0{display:block;width:40px;height:40px;border-radius:50%;border:4px solid var(--line);box-sizing:border-box;opacity:.5}.ssn .sgh{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);opacity:.9}
 </style></head>
 <body><div class="wrap" id="app"><p class="foot">Načítám deník…</p></div>
 <script>
@@ -280,12 +281,12 @@ function cmp(lab,me,g,r,unit,low){
 var RACES=null,MEDIT='';
 var SGE=-1,SGS='hala';
 function seasonCard(){var L=I.season||[],h='<div class="card ssn"><div class="lab" style="margin-top:0">Moje cíle</div>';
-  [['hala','Hala'],['venku','Venku']].forEach(function(w){var R=[];L.forEach(function(g,ix){if(g.season===w[0])R.push([g,ix])});
+  [['hala','🏟️ Hala'],['venku','☀️ Venku']].forEach(function(w){var R=[];L.forEach(function(g,ix){if(g.season===w[0])R.push([g,ix])});
     h+='<div class="sgh">'+w[1]+'</div>';
     if(!R.length&&!(SGE===-2&&SGS===w[0]))h+='<p class="foot" style="margin:0 0 6px">Zatím žádný cíl.</p>';
-    R.forEach(function(x){var g=x[0],ix=x[1];h+=SGE===ix?sgForm(g):'<button class="sgr" data-sge="'+ix+'"><span>'+esc(g.event||'cíl')+'</span><b>'+esc(g.target)+'</b>'+(g.coach?'<em>upravil trenér</em>':'')+'</button>'});
+    R.forEach(function(x){var g=x[0],ix=x[1];h+=SGE===ix?sgForm(g):(function(){var q=sPct(g);return '<button class="sgr sgrt" data-sge="'+ix+'"><span>'+esc(g.event||'cíl')+'<small>'+(q?'osobák '+esc(q.pb):'zatím bez výsledku')+'</small></span><b>'+esc(g.target)+'</b>'+(q?ring(q.p,q.p+'%','',q.p>=100):'<span class="ring0"></span>')+(g.coach?'<em>upravil trenér</em>':'')+'</button>'})()});
     if(SGE===-2&&SGS===w[0])h+=sgForm({season:w[0],event:'',target:''})});
-  h+='<div class="sgh">Testy</div>';
+  h+='<div class="sgh">🎯 Testy</div>';
   if(!TS)h+='<p class="foot" style="margin:0 0 6px">Načítám…</p>';
   else{var GT=TS.tests.filter(function(t){return t.goal!=null});
     if(!GT.length&&!(SGE===-2&&SGS==='test'))h+='<p class="foot" style="margin:0 0 6px">Zatím žádný cíl.</p>';
@@ -293,7 +294,11 @@ function seasonCard(){var L=I.season||[],h='<div class="card ssn"><div class="la
       :'<button class="sgr sgrt" data-a="gedit" data-t="'+esc(t.test)+'"><span>'+esc(t.test)+'<small>'+(t.pb!=null?'osobák '+nf(t.pb)+u:'zatím neměřeno')+'</small></span><b>'+nf(t.goal)+u+'</b>'+ring(p,p+'%','',p>=100)+(t.byCoach?'<em>upravil trenér</em>':'')+'</button>'});
     if(SGE===-2&&SGS==='test')h+=sgForm({season:'test'})}
   if(SGE===-1&&!GEDIT)h+='<button class="gbtn wide" data-a="sgadd">＋ Přidat cíl</button>';
-  return h+'<p class="foot" style="margin:8px 0 0">Hala a venku: jaký výkon chceš zaběhnout, skočit nebo hodit. Testy: kam se chceš dostat, kroužek ukazuje, jak daleko jsi. Trenér cíle vidí a může je upravit.</p></div>'}
+  return h+'<p class="foot" style="margin:8px 0 0">Kroužek = jak blízko jsi cíli. Trenér cíle vidí.</p></div>'}
+function sPct(g){var R=(RACES&&RACES.results)||[],ev=String(g.event||'').trim().toLowerCase(),tg=parseFloat(String(g.target).replace(',','.'));if(!ev||isNaN(tg))return null;
+  var low=/\bs\b|:/.test(String(g.target))||/^\d+\s*m\b/.test(ev)&&!/(dálka|výška|trojskok|koule|disk|oštěp|kladivo|tyč)/.test(ev),best=null,bs='';
+  R.forEach(function(r){if(String(r.event).trim().toLowerCase()!==ev)return;var v=parseFloat(String(r.result).replace(',','.'));if(isNaN(v))return;if(best==null||(low?v<best:v>best)){best=v;bs=r.result+(r.unit?' '+r.unit:'')}});
+  if(best==null)return null;var gap=low?(best-tg)/tg:(tg-best)/tg,p=gap<=0?100:Math.max(0,Math.round(100*(1-gap/0.05)));return {pb:bs,p:p}}
 function sgForm(g){var ev={};(TS&&TS.tests||[]).forEach(function(t){ev[t.test]=1});((RACES&&RACES.results)||[]).forEach(function(r){ev[r.event]=1});['60 m','100 m','200 m','400 m','60 m př.','dálka','výška'].forEach(function(e){ev[e]=1});
   var tabs='<div class="per sm">'+[['hala','Hala'],['venku','Venku']].concat(SGE===-2?[['test','Test']]:[]).map(function(w){return '<button class="'+((g.season||SGS)===w[0]?'on':'')+'" data-sgs="'+w[0]+'">'+w[1]+'</button>'}).join('')+'</div>';
   if((g.season||SGS)==='test')return '<div class="sgf">'+tabs+(TS?goalAddForm().replace('data-a="gaddx"','data-a="sgx"'):'<p class="foot">Načítám testy…</p>')+'</div>';
