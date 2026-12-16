@@ -175,7 +175,7 @@ textarea{min-height:150px;resize:vertical}
 .tsp{width:84px;height:24px;color:var(--acc)}.tpb{font-style:normal;font-size:11px;background:var(--okbg);color:var(--ok);border-radius:6px;padding:1px 6px;vertical-align:2px}
 .tup{color:var(--ok);font-weight:700}.tdn{color:var(--no);font-weight:700}
 .tath{padding:10px 0;border-top:1px solid var(--line)}.tath:first-child{border-top:0}.thist{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--mute)}.thist b{color:var(--ink)}.thist .tpbh b{color:var(--ok)}
-.tin{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:4px 8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.tin input{font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);text-align:right;width:100%}.tin input.fromd{border-color:var(--ok);background:var(--okbg)}.tinu{display:flex;align-items:center;gap:6px}.tinu .tu{font-style:normal;color:var(--mute);font-size:13px;min-width:22px}.tinu .tu:empty{display:none}.tvz{background:var(--off);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute);margin:-4px 0 8px}.tvz:empty{display:none}.tvz b{color:var(--ink)}.tin small{grid-column:1/-1;color:var(--mute);font-size:12px}.tin small:empty{display:none}
+.tin{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:4px 8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.tin input{font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);text-align:right;width:100%}.tin input.fromd{border-color:var(--ok);background:var(--okbg)}.tin[hidden]{display:none}.tfrm{display:grid;gap:8px;margin-bottom:6px}.tfrm .fld{margin:0}.tfrm select,.tfrm input{width:100%;font-size:16px;min-height:46px;box-sizing:border-box;text-align:left}.tpk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.tpk .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.tinu{display:flex;align-items:center;gap:6px}.tinu .tu{font-style:normal;color:var(--mute);font-size:13px;min-width:22px}.tinu .tu:empty{display:none}.tvz{background:var(--off);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute);margin:-4px 0 8px}.tvz:empty{display:none}.tvz b{color:var(--ink)}.tin small{grid-column:1/-1;color:var(--mute);font-size:12px}.tin small:empty{display:none}
 .ktiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}@media(min-width:620px){.ktiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .kt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.kt small{display:block;font-size:12px;color:var(--mute)}.kt b{font-size:19px;font-variant-numeric:tabular-nums}.kt.warn{background:var(--warnbg)}.kt.warn b{color:var(--warn)}
 .kmiss{padding:10px 0;border-top:1px solid var(--line)}.kmiss:first-child{border-top:0}.kmiss>b{font-size:15px}
@@ -1611,9 +1611,9 @@ function tAthView(n){
 async function tOpenNew(){
   const R=tMine(),t=tInfo(tst.sel);
   let h=`<div class="shd"><h3>Zapsat výsledky</h3><button class="ghost" data-a="close">Zrušit</button></div>`;
-  h+=`<div class="two"><label class="fld"><span>Datum</span><input type="date" id="tdate" value="${TODAY}"></label><label class="fld"><span>Test</span><select id="ttest" class="ghost" style="font-size:16px;min-height:42px">${tst.list.map(x=>`<option${x.n===t.n?' selected':''}>${esc(x.n)}</option>`).join('')}<option value="__new">＋ nový test…</option></select></label></div>`;
+  h+=`<div class="tfrm"><label class="fld"><span>Test</span><select id="ttest" class="ghost">${tst.list.map(x=>`<option${x.n===t.n?' selected':''}>${esc(x.n)}</option>`).join('')}<option value="__new">＋ nový test…</option></select></label><label class="fld"><span>Datum</span><input type="date" id="tdate" value="${TODAY}"></label></div>`;
   h+=`<div id="tnewf" hidden><div class="fld"><span>Název nového testu</span><input type="text" id="tnn" placeholder="např. Dřep 1RM"></div><div class="two"><label class="fld"><span>Jednotka</span><select id="tnu" class="ghost" style="font-size:16px;min-height:42px">${TUN.map(([u,l])=>`<option value="${u}">${l}</option>`).join('')}</select></label><label class="fld"><span>Lepší je</span><select id="tnl" class="ghost" style="font-size:16px;min-height:42px"><option>vyšší</option><option>nižší</option></select></label></div></div>`;
-  h+=`<div class="fld"><span>Výsledky (prázdné se nezapíše)</span></div><div class="tvz" id="tvz"></div><div class="rlist" id="tres">${R.map(n=>`<label class="tin"><b>${esc(n)}</b><span class="tinu"><input type="text" inputmode="decimal" data-tres="${esc(n)}" placeholder="–"><em class="tu"></em></span><small data-thint="${esc(n)}"></small></label>`).join('')}</div>`;
+  h+=`<div class="fld"><span>Komu zapisuješ? Ťukni na jméno</span></div><div class="tpk">${R.map(n=>`<button class="chip" data-tpick="${esc(n)}">${esc(n)}</button>`).join('')}<button class="chip ghost2" data-tpick="*">Všichni</button></div><div class="tvz" id="tvz"></div><div class="rlist" id="tres">${R.map(n=>`<label class="tin" data-trow="${esc(n)}" hidden><b>${esc(n)}</b><span class="tinu"><input type="text" inputmode="decimal" data-tres="${esc(n)}" placeholder="–"><em class="tu"></em></span><small data-thint="${esc(n)}"></small></label>`).join('')}</div>`;
   h+=`<div class="row2"><button class="pri" data-a="tsave">Uložit do tabulky</button></div><p class="foot">Přidá řádky na konec listu „Záznamy testů“. Když atleti výsledek napsali do poznámky v deníku, předvyplním ho (zkontroluj).</p>`;
   $('#sbox').innerHTML=h;$('#sheet').hidden=false;
   tHints();
@@ -1623,6 +1623,9 @@ const TVZ={s:['sekundy','4,05','setiny za čárku, 1:05,3 napiš jako 65,3'],m:[
 function tUnitUi(){const tn=$('#ttest')?.value;if(!tn)return;const u=tn==='__new'?($('#tnu')?.value||''):(tInfo(tn)?.u||'');const z=TVZ[u];
   const b=$('#tvz');if(b)b.innerHTML=u?`Zapisuj v jednotce <b>${esc(u)}</b>${z?` (${z[0]})`:''}${z?` · vzor: <b>${z[1]}</b> · ${esc(z[2])}`:''}`:'';
   document.querySelectorAll('#tres .tu').forEach(e=>e.textContent=u);document.querySelectorAll('[data-tres]').forEach(i=>i.placeholder=z?'např. '+z[1]:'–')}
+function tPick(n,on){if(n==='*'){const all=[...document.querySelectorAll('[data-trow]')].every(r=>!r.hidden);document.querySelectorAll('[data-trow]').forEach(r=>tPick(r.dataset.trow,!all));return}
+  const r=document.querySelector(`[data-trow="${CSS.escape(n)}"]`),c=document.querySelector(`[data-tpick="${CSS.escape(n)}"]`);if(!r)return;if(on==null)on=r.hidden;
+  r.hidden=!on;c&&c.classList.toggle('on',on);if(!on){const i=r.querySelector('input');i.value='';i.classList.remove('fromd')}return r}
 async function tHints(){
   tUnitUi();
   const d=$('#tdate')?.value,tn=$('#ttest')?.value;if(!d)return;
@@ -1638,7 +1641,7 @@ async function tHints(){
     if(!note)return;
     const hit=stem&&note.toLowerCase().includes(stem);
     hint.textContent='deník: „'+note.slice(0,80)+'“';
-    if(hit&&!inp.value){const m=note.slice(note.toLowerCase().indexOf(stem)).match(/(\d+(?:[.,]\d+)?)/);if(m){inp.value=m[1];inp.classList.add('fromd')}}});
+    if(hit&&!inp.value){const m=note.slice(note.toLowerCase().indexOf(stem)).match(/(\d+(?:[.,]\d+)?)/);if(m){inp.value=m[1];inp.classList.add('fromd');tPick(n,true)}}});
 }
 async function tSave(){
   let tn=$('#ttest').value,unit;
@@ -1648,7 +1651,7 @@ async function tSave(){
       const row=(tst.listFree>=0?tst.listFree:tst.listRows)+2;
       await gs('update_values',{spreadsheetId:sheetId(),range:`'Seznam testů'!A${row}:C${row}`,values:[[tn,unit,$('#tnl').value]]});}
   }else unit=tInfo(tn).u;
-  const rows=[];document.querySelectorAll('[data-tres]').forEach(i=>{const mm=unit==='s'&&i.value.trim().match(/^(\d+):(\d+(?:[.,]\d+)?)$/);const v=mm?Math.round((+mm[1]*60+ +mm[2].replace(',','.'))*100)/100:knum(i.value);if(i.value.trim()&&v==null)throw {msg:`${i.dataset.tres}: „${i.value}“ není číslo.`};if(v!=null)rows.push([isoToSerial(d),i.dataset.tres,tn,v,unit,i.classList.contains('fromd')?'Z poznámky v deníku':'Zapsáno v appce'])});
+  const rows=[];document.querySelectorAll('[data-tres]').forEach(i=>{if(i.closest('[data-trow]')?.hidden)return;const mm=unit==='s'&&i.value.trim().match(/^(\d+):(\d+(?:[.,]\d+)?)$/);const v=mm?Math.round((+mm[1]*60+ +mm[2].replace(',','.'))*100)/100:knum(i.value);if(i.value.trim()&&v==null)throw {msg:`${i.dataset.tres}: „${i.value}“ není číslo.`};if(v!=null)rows.push([isoToSerial(d),i.dataset.tres,tn,v,unit,i.classList.contains('fromd')?'Z poznámky v deníku':'Zapsáno v appce'])});
   if(!rows.length)throw {msg:'Nevyplnil jsi žádný výsledek.'};
   /* znovu načíst konec listu, ať nepřepíšu cizí řádky */
   const b=await gs('get_values',{spreadsheetId:sheetId(),range:"'Záznamy testů'!A1:F3000"});const start=Math.max(2,(b?.values||[]).length+1);
@@ -1750,6 +1753,7 @@ document.addEventListener('click',async e=>{
   const pf=t.closest('[data-prof]');if(pf){kon.prof=pf.dataset.prof;render();scrollTo(0,0);return}
   const ks=t.closest('[data-ksub]');if(ks){kon.sub=ks.dataset.ksub;kon.prof='';tst.ath='';ls.set('tr.ksub',kon.sub);render();return}
   const tz=t.closest('[data-tses]');if(tz){tst.sel=tz.dataset.tses;tst.all=true;render();scrollTo(0,0);return}
+  const tp=t.closest('[data-tpick]');if(tp){e.preventDefault();const r=tPick(tp.dataset.tpick);if(r&&!r.hidden)r.querySelector('input').focus();return}
   const ts=t.closest('[data-tsel]');if(ts){tst.sel=ts.dataset.tsel;ls.set('tr.ttest',tst.sel);render();return}
   const ta=t.closest('[data-tath]');if(ta){kon.prof=ta.dataset.tath.trim();kon.sub='ath';ls.set('tr.ksub','ath');render();scrollTo(0,0);return}
   const kp=t.closest('[data-kper]');if(kp){kon.per=+kp.dataset.kper;ls.set('tr.kper',kon.per);render();return}
