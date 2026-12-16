@@ -44,7 +44,7 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 
 ## Cíle a závody
 
-- **Cíle k testům** si zadává atlet v deníku (Testy → Cíle v testech → „+ Přidat cíl“). Trenér je vidí na kartě atleta a může je upravit, atlet pak vidí „upravil trenér“. Ukládá se do listu „Cíle“ (Atlet | Test | Cíl | Nastaveno | Kdo nastavil).
+- **Všechny cíle jsou na jednom místě**: Přehled atleta → Moje cíle (Hala, Venku, Testy). U testů je kroužek pokroku; v záložce Testy je cíl jen zobrazený a ťuknutí vede do Moje cíle. Trenér je vidí na kartě atleta a může je upravit (atlet pak vidí „upravil trenér“). Ukládá se do listu „Cíle“.
 - **Moje cíle** (nahoře v Přehledu atleta): libovolný počet řádků disciplína + výkon, rozdělené na Hala / Venku. Ukládá se do listu „Cíle“ jako řádky „Sezóna: hala“ / „Sezóna: venku“ (API `apiSetSeason`). Trenér je vidí a upraví na kartě atleta.
 - **Moje závody** jsou připravené na napojení z Dráhy: `apiRaces` v `Kod.gs` vrací `{ upcoming: [{iso, name, place, events}], results: [{iso, name, event, result, unit, rank, pb}] }`. V ukázce čte list „Závody (z Dráhy)“ se smyšlenými závody. **Dráha sem dodá vlastní kalendář přihlášek a výsledky.**
 

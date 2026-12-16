@@ -135,6 +135,7 @@ input,select,textarea,option{color:var(--ink);background-color:var(--panel)}inpu
 .rc{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.rc:last-child{border-bottom:0}.rc b{display:block;font-size:14px}.rc small{font-size:12px;opacity:.65}.rc.up .rcd b{color:var(--acc,#494fdf)}.pbt{font-size:12px;color:#3fbf7f}
 .per.sm button{min-height:34px;font-size:13px}.rcs .pnav{margin:8px 0 6px}
 .sgh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.6;margin:10px 0 2px}.sgr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 0;color:inherit;font:inherit;text-align:left;border-radius:0}.sgr span{font-size:15px}.sgr b{font-size:15px}.sgr em{grid-column:1/-1;font-style:normal;font-size:12px;color:var(--acc,#494fdf)}.sgf{display:grid;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.sgf input{flex:1;min-width:0;font-size:16px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sgrt{grid-template-columns:minmax(0,1fr) auto 40px!important;align-items:center!important}.sgrt span small{display:block;font-size:12px;opacity:.6}.sgrt svg.ring{width:40px;height:40px}.sgt{font-size:14px;font-weight:600}
 :root:root:root{--bg:#f4f4f4;--panel:#fff;--ink:#171a1d;--mute:#6b6f76;--line:#e3e3e6;--acc:#494fdf;--accs:#e9eafc;--off:#ebebee;--ok:#1f8a4c;--okbg:#e4f4ea;--no:#d32f3f;--nobg:#fde7e9}
 @media(prefers-color-scheme:dark){:root:root:root:not([data-theme=light]){--bg:#000;--panel:#161719;--ink:#f8f8f8;--mute:#8e9096;--line:#2a2c30;--acc:#6a70ff;--accs:#1d1f3d;--off:#1f2125;--ok:#5fd08e;--okbg:#11291b;--no:#ff7a84;--nobg:#34151a}}
 :root:root:root[data-theme=dark]{--bg:#000;--panel:#161719;--ink:#f8f8f8;--mute:#8e9096;--line:#2a2c30;--acc:#6a70ff;--accs:#1d1f3d;--off:#1f2125;--ok:#5fd08e;--okbg:#11291b;--no:#ff7a84;--nobg:#34151a}
@@ -1083,10 +1084,19 @@ function seasonCard(){var L=I.season||[],h='<div class="card ssn"><div class="la
     if(!R.length&&!(SGE===-2&&SGS===w[0]))h+='<p class="foot" style="margin:0 0 6px">Zatím žádný cíl.</p>';
     R.forEach(function(x){var g=x[0],ix=x[1];h+=SGE===ix?sgForm(g):'<button class="sgr" data-sge="'+ix+'"><span>'+esc(g.event||'cíl')+'</span><b>'+esc(g.target)+'</b>'+(g.coach?'<em>upravil trenér</em>':'')+'</button>'});
     if(SGE===-2&&SGS===w[0])h+=sgForm({season:w[0],event:'',target:''})});
-  if(SGE===-1)h+='<button class="gbtn wide" data-a="sgadd">＋ Přidat cíl</button>';
-  return h+'<p class="foot" style="margin:8px 0 0">Napiš, jaký výkon chceš v hale a venku zaběhnout, skočit nebo hodit. Trenér cíle vidí a může je upravit.</p></div>'}
+  h+='<div class="sgh">Testy</div>';
+  if(!TS)h+='<p class="foot" style="margin:0 0 6px">Načítám…</p>';
+  else{var GT=TS.tests.filter(function(t){return t.goal!=null});
+    if(!GT.length&&!(SGE===-2&&SGS==='test'))h+='<p class="foot" style="margin:0 0 6px">Zatím žádný cíl.</p>';
+    GT.forEach(function(t){var p=gpct(t),u=t.u?' '+esc(t.u):'';h+=GEDIT===t.test?'<div class="sgf"><div class="sgt">'+esc(t.test)+(t.pb!=null?' · osobák '+nf(t.pb)+u:'')+'</div><div class="ga2"><span class="avw"><input type="text" inputmode="decimal" id="gval" value="'+nf(t.goal)+'"><em>'+u+'</em></span><button class="gbtn" data-a="gsave" data-t="'+esc(t.test)+'">Uložit</button><button class="glink" data-a="gdel" data-t="'+esc(t.test)+'">Smazat</button><button class="glink" data-a="gx">Zrušit</button></div></div>'
+      :'<button class="sgr sgrt" data-a="gedit" data-t="'+esc(t.test)+'"><span>'+esc(t.test)+'<small>'+(t.pb!=null?'osobák '+nf(t.pb)+u:'zatím neměřeno')+'</small></span><b>'+nf(t.goal)+u+'</b>'+ring(p,p+'%','',p>=100)+(t.byCoach?'<em>upravil trenér</em>':'')+'</button>'});
+    if(SGE===-2&&SGS==='test')h+=sgForm({season:'test'})}
+  if(SGE===-1&&!GEDIT)h+='<button class="gbtn wide" data-a="sgadd">＋ Přidat cíl</button>';
+  return h+'<p class="foot" style="margin:8px 0 0">Hala a venku: jaký výkon chceš zaběhnout, skočit nebo hodit. Testy: kam se chceš dostat, kroužek ukazuje, jak daleko jsi. Trenér cíle vidí a může je upravit.</p></div>'}
 function sgForm(g){var ev={};(TS&&TS.tests||[]).forEach(function(t){ev[t.test]=1});((RACES&&RACES.results)||[]).forEach(function(r){ev[r.event]=1});['60 m','100 m','200 m','400 m','60 m př.','dálka','výška'].forEach(function(e){ev[e]=1});
-  return '<div class="sgf"><div class="per sm">'+[['hala','Hala'],['venku','Venku']].map(function(w){return '<button class="'+((g.season||SGS)===w[0]?'on':'')+'" data-sgs="'+w[0]+'">'+w[1]+'</button>'}).join('')+'</div><div class="ga2"><input type="text" id="sgev" list="sgevl" placeholder="disciplína, např. 60 m" value="'+esc(g.event||'')+'"><input type="text" id="sgtg" placeholder="výkon, např. 7,85 s" value="'+esc(g.target||'')+'"></div><datalist id="sgevl">'+Object.keys(ev).map(function(e){return '<option value="'+esc(e)+'">'}).join('')+'</datalist><div class="ga2"><button class="gbtn" data-a="sgsave">Uložit</button>'+(SGE>=0?'<button class="glink" data-a="sgdel">Smazat</button>':'')+'<button class="glink" data-a="sgx">Zrušit</button></div></div>'}
+  var tabs='<div class="per sm">'+[['hala','Hala'],['venku','Venku']].concat(SGE===-2?[['test','Test']]:[]).map(function(w){return '<button class="'+((g.season||SGS)===w[0]?'on':'')+'" data-sgs="'+w[0]+'">'+w[1]+'</button>'}).join('')+'</div>';
+  if((g.season||SGS)==='test')return '<div class="sgf">'+tabs+(TS?goalAddForm().replace('data-a="gaddx"','data-a="sgx"'):'<p class="foot">Načítám testy…</p>')+'</div>';
+  return '<div class="sgf">'+tabs+'<div class="ga2"><input type="text" id="sgev" list="sgevl" placeholder="disciplína, např. 60 m" value="'+esc(g.event||'')+'"><input type="text" id="sgtg" placeholder="výkon, např. 7,85 s" value="'+esc(g.target||'')+'"></div><datalist id="sgevl">'+Object.keys(ev).map(function(e){return '<option value="'+esc(e)+'">'}).join('')+'</datalist><div class="ga2"><button class="gbtn" data-a="sgsave">Uložit</button>'+(SGE>=0?'<button class="glink" data-a="sgdel">Smazat</button>':'')+'<button class="glink" data-a="sgx">Zrušit</button></div></div>'}
 function sgPut(L){run('apiSetSeason',KEY,L).then(function(r){I.season=r;SGE=-1;draw()}).catch(function(m){alertBox(m)})}
 var RK='rok',ROFF=0,RCF='',RCT='';
 function rRange(){var o={k:PK,f:POFF,a:PCF,b:PCT};PK=RK;POFF=ROFF;PCF=RCF;PCT=RCT;var r=perRange();RCF=PCF;RCT=PCT;PK=o.k;POFF=o.f;PCF=o.a;PCT=o.b;return r}
@@ -1136,8 +1146,8 @@ function drawStats(){
   /* testy a cíle v kostce */
   if(!TS)run('apiTests',KEY).then(function(r){TS=r;if(TAB==='prehled')draw()}).catch(function(){});
   else if(TS.tests.length){var T=TS.tests.filter(function(t){return t.hist.length||t.goal!=null}).slice(0,4);
-    h+='<div class="lab">Testy a cíle</div><div class="card tk">'+T.map(function(t){var u=t.u?' '+t.u:'',last=t.hist.length?t.hist[t.hist.length-1]:null,p=gpct(t);
-      return '<div class="tkr"><div><b>'+esc(t.test)+'</b><small>'+(last?'naposledy '+nf(last[1])+u+' · '+dm(last[0]):'zatím neměřeno')+'</small></div><div class="tkv">'+(t.pb!=null?'<b>'+nf(t.pb)+u+'</b><small>osobák</small>':'')+'</div>'+(t.goal!=null?ring(p,p+'%','',p>=100):'<span></span>')+'</div>'}).join('')+'<button class="glink" data-tab="testy">Všechny testy a cíle →</button></div>'}
+    h+='<div class="lab">Poslední testy</div><div class="card tk">'+T.map(function(t){var u=t.u?' '+t.u:'',last=t.hist.length?t.hist[t.hist.length-1]:null,p=gpct(t);
+      return '<div class="tkr"><div><b>'+esc(t.test)+'</b><small>'+(last?'naposledy '+nf(last[1])+u+' · '+dm(last[0]):'zatím neměřeno')+'</small></div><div class="tkv">'+(t.pb!=null?'<b>'+nf(t.pb)+u+'</b><small>osobák</small>':'')+'</div><span></span></div>'}).join('')+'<button class="glink" data-tab="testy">Všechny testy →</button></div>'}
   document.getElementById('app').innerHTML=h;
 }
 function curve(t){var H=t.hist;if(H.length<2)return '';var W=300,Hh=90,P=22;var t0=fromIso(H[0][0]).getTime(),t1=fromIso(H[H.length-1][0]).getTime()||t0+1;
@@ -1152,7 +1162,6 @@ function drawTests(){
   var h=head();
   if(!TS){h+='<p class="foot">Načítám testy…</p>';document.getElementById('app').innerHTML=h;run('apiTests',KEY).then(function(r){TS=r;if(TAB==='testy')draw()}).catch(fail);return}
   var GT=TS.tests.filter(function(t){return t.goal!=null});
-  h+='<div class="card rings"><div class="lab" style="margin-top:0">Cíle v testech</div>'+(GT.length?'<div class="rrow">'+GT.map(function(t){var p=gpct(t);return '<button class="rgo" data-a="gedit" data-t="'+esc(t.test)+'">'+ring(p,p+'%','',p>=100)+'<small>'+esc(t.test)+'</small><em>cíl '+nf(t.goal)+(t.u?' '+esc(t.u):'')+'</em>'+(t.byCoach?'<em class="bc">upravil trenér</em>':'')+'</button>'}).join('')+'</div>':'<p class="foot" style="margin:0 0 8px">Zatím žádný cíl. Dej si cíl k testu a uvidíš, jak se k němu blížíš.</p>')+(GADD?goalAddForm():'<button class="gbtn wide" data-a="gaddopen">＋ Přidat cíl</button>')+'<p class="foot" style="margin:8px 0 0">Cíle si dáváš sám/sama. Trenér je vidí a může je upravit.</p></div>';
   h+=ADD?addForm():'<button class="addt" data-a="addt">＋ Zapsat svůj výsledek testu</button>';
   if(!TS.tests.length)h+='<div class="card mute">Zatím nemáš zapsaný žádný test.</div>';
   TS.tests.forEach(function(t){if(!t.hist.length){h+='<div class="card tst"><div class="th"><div><b>'+esc(t.test)+'</b><small>zatím neměřeno</small></div></div>'+goalBox(t)+'</div>';return}
@@ -1175,11 +1184,10 @@ function goalAddForm(){var have={},o=[];TS.tests.forEach(function(t){if(t.goal==
 function gnz(a){var z=TVZ[a.u||''];return (a.pb!=null&&a.pb!==''?'Tvůj osobák: <b>'+a.pb+(a.u?' '+esc(a.u):'')+'</b> · ':'')+(z?'vzor <b>'+z[1]+'</b> ('+z[0]+')':'')}
 var GEDIT='';
 function goalBox(t){var u=t.u?' '+t.u:'';
-  if(GEDIT===t.test)return '<div class="goal ed"><span>Můj cíl na sezónu</span><div class="ga2"><input type="text" inputmode="decimal" id="gval" value="'+(t.goal!=null?nf(t.goal):'')+'" placeholder="např. '+(t.pb!=null?nf(t.low?Math.round(t.pb*0.97*100)/100:Math.round(t.pb*1.05)):'')+'"><b>'+esc(t.u||'')+'</b><button class="gbtn" data-a="gsave" data-t="'+esc(t.test)+'">Uložit</button></div>'+(t.goal!=null?'<button class="glink" data-a="gdel" data-t="'+esc(t.test)+'">Smazat cíl</button>':'')+'</div>';
-  if(t.goal==null)return '<button class="gset" data-a="gedit" data-t="'+esc(t.test)+'">🎯 Nastavit cíl na sezónu</button>';
+  if(t.goal==null)return '<button class="gset" data-a="goprehled">🎯 Dát si cíl (v Přehledu → Moje cíle)</button>';
   var done=t.pb!=null&&(t.low?t.pb<=t.goal:t.pb>=t.goal),pct=gpct(t);
   var left=t.pb!=null&&!done?Math.abs(Math.round((t.pb-t.goal)*100)/100):null;
-  return '<div class="goal'+(done?' ok':'')+'">'+ring(pct,pct+'%','',done)+'<div><b>🎯 Cíl '+nf(t.goal)+u+'</b><span>'+(done?'splněno 🎉':left!=null?'zbývá '+nf(left)+u:'zatím bez měření')+'</span><button class="glink" data-a="gedit" data-t="'+esc(t.test)+'">změnit</button></div></div>'}
+  return '<button class="goal'+(done?' ok':'')+'" data-a="goprehled" style="width:100%;text-align:left;font:inherit;color:inherit">'+ring(pct,pct+'%','',done)+'<div><b>🎯 Cíl '+nf(t.goal)+u+'</b><span>'+(done?'splněno 🎉':left!=null?'zbývá '+nf(left)+u:'zatím bez měření')+(t.byCoach?' · upravil trenér':'')+'</span></div></button>'}
 
 var TVZ={s:['sekundy','4,05','setiny za čárku'],m:['metry','5,42','5 m 42 cm = 5,42'],cm:['centimetry','245','2 m 45 cm = 245'],kg:['kilogramy','62,5','půlky jako 62,5'],'počet':['počet','12','celé číslo'],body:['body','850','celé číslo']};
 function avz(u){var z=TVZ[u];return u?'Zapiš v <b>'+esc(u)+'</b>'+(z?' ('+z[0]+') · vzor <b>'+z[1]+'</b> · '+esc(z[2]):''):''}
@@ -1272,13 +1280,15 @@ document.addEventListener('click',function(e){
   if(d.a==='gdel'){setGoal(d.t,'');return}
   if(d.a==='sgadd'){SGE=-2;SGS='hala';draw();return}
   if(d.sge!=null){SGE=+d.sge;SGS=(I.season[SGE]||{}).season||'hala';draw();return}
-  if(d.sgs){SGS=d.sgs;var e1=document.getElementById('sgev').value,t1=document.getElementById('sgtg').value;if(SGE>=0)I.season[SGE].season=d.sgs;draw();document.getElementById('sgev').value=e1;document.getElementById('sgtg').value=t1;return}
+  if(d.sgs){var e0=document.getElementById('sgev'),t0=document.getElementById('sgtg'),e1=e0?e0.value:'',t1=t0?t0.value:'';SGS=d.sgs;if(SGE>=0)I.season[SGE].season=d.sgs;draw();var e2=document.getElementById('sgev'),t2=document.getElementById('sgtg');if(e2)e2.value=e1;if(t2)t2.value=t1;return}
+  if(d.a==='gx'){GEDIT='';draw();return}
+  if(d.a==='goprehled'){TAB='prehled';draw();scrollTo(0,0);return}
   if(d.a==='sgx'){SGE=-1;draw();return}
   if(d.a==='sgdel'){var L0=(I.season||[]).filter(function(_,i){return i!==SGE});sgPut(L0);return}
   if(d.a==='sgsave'){var ev1=document.getElementById('sgev').value.trim(),tg1=document.getElementById('sgtg').value.trim();if(!tg1){alertBox('Napiš výkon, který chceš.');return}var L1=(I.season||[]).slice(),g1={season:SGS,event:ev1,target:tg1};if(SGE>=0)L1[SGE]=g1;else L1.push(g1);b.disabled=true;sgPut(L1);return}
   if(d.a==='gaddopen'){GADD=true;draw();return}
   if(d.a==='gaddx'){GADD=false;draw();return}
-  if(d.a==='gaddsave'){var gt=document.getElementById('gnt').value,gv2=document.getElementById('gnv').value.trim();if(!gv2){alertBox('Napiš cíl.');return}GADD=false;var ex=TS.tests.some(function(t){return t.test===gt});if(!ex){var av2=(TS.available||[]).filter(function(a){return a.test===gt})[0]||{};TS.tests.push({test:gt,u:av2.u||'',low:!!av2.low,pb:null,hist:[],goal:null})}setGoal(gt,gv2);return}
+  if(d.a==='gaddsave'){var gt=document.getElementById('gnt').value,gv2=document.getElementById('gnv').value.trim();if(!gv2){alertBox('Napiš cíl.');return}GADD=false;SGE=-1;var ex=TS.tests.some(function(t){return t.test===gt});if(!ex){var av2=(TS.available||[]).filter(function(a){return a.test===gt})[0]||{};TS.tests.push({test:gt,u:av2.u||'',low:!!av2.low,pb:null,hist:[],goal:null})}setGoal(gt,gv2);return}
   if(d.a==='gadd'){var tn=document.getElementById('gnew').value,av=(TS.available||[]).filter(function(a){return a.test===tn})[0]||{};TS.tests.push({test:tn,u:av.u||'',low:!!av.low,pb:null,hist:[],goal:null});GEDIT=tn;draw();return}
   if(d.tab){TAB=d.tab;draw();scrollTo(0,0);return}
   if(d.gw){gmon=add(gmon,+d.gw);gsel=null;draw();return}
