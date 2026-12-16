@@ -133,6 +133,7 @@ input,select,textarea,option{color:var(--ink);background-color:var(--panel)}inpu
 .rgo{background:none;border:0;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0}.rgo em{font-style:normal;font-size:12px;opacity:.7}.rgo em.bc{color:var(--acc,#494fdf);opacity:1}.gbtn.wide{width:100%;margin-top:6px}.gaf{display:grid;gap:8px;margin-top:6px}.gaf select{font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .ssn .mrow{display:grid;grid-template-columns:60px 1fr;border-radius:0!important;gap:2px 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;color:inherit;font:inherit}.ssn .mrow span{font-size:13px;opacity:.7}.ssn .mrow b{font-size:15px}.ssn .mrow b i{font-weight:400;opacity:.55}.ssn .mrow em{grid-column:2;font-style:normal;font-size:12px;color:var(--acc,#494fdf)}.ssn .mrow.ed{grid-template-columns:1fr}.ssn .mrow.ed input{font-size:16px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .rc{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.rc:last-child{border-bottom:0}.rc b{display:block;font-size:14px}.rc small{font-size:12px;opacity:.65}.rc.up .rcd b{color:var(--acc,#494fdf)}.pbt{font-size:12px;color:#3fbf7f}
+.per.sm button{min-height:34px;font-size:13px}.rcs .pnav{margin:8px 0 6px}
 :root:root:root{--bg:#f4f4f4;--panel:#fff;--ink:#171a1d;--mute:#6b6f76;--line:#e3e3e6;--acc:#494fdf;--accs:#e9eafc;--off:#ebebee;--ok:#1f8a4c;--okbg:#e4f4ea;--no:#d32f3f;--nobg:#fde7e9}
 @media(prefers-color-scheme:dark){:root:root:root:not([data-theme=light]){--bg:#000;--panel:#161719;--ink:#f8f8f8;--mute:#8e9096;--line:#2a2c30;--acc:#6a70ff;--accs:#1d1f3d;--off:#1f2125;--ok:#5fd08e;--okbg:#11291b;--no:#ff7a84;--nobg:#34151a}}
 :root:root:root[data-theme=dark]{--bg:#000;--panel:#161719;--ink:#f8f8f8;--mute:#8e9096;--line:#2a2c30;--acc:#6a70ff;--accs:#1d1f3d;--off:#1f2125;--ok:#5fd08e;--okbg:#11291b;--no:#ff7a84;--nobg:#34151a}
@@ -1077,12 +1078,18 @@ function seasonCard(){var M=I.mains||{},h='<div class="card ssn"><div class="lab
   [['hala','Hala'],['venku','Venku']].forEach(function(w){var o=M[w[0]];
     if(MEDIT===w[0])h+='<div class="mrow ed"><span>'+w[1]+'</span><input type="text" id="mtx" maxlength="140" value="'+esc(o?o.text:'')+'" placeholder="'+(w[0]==='hala'?'např. 60 m pod 7,80 a finále na MČR':'např. 100 m pod 12,40')+'"><div class="ga2"><button class="gbtn" data-a="msave" data-mw="'+w[0]+'">Uložit</button><button class="glink" data-a="mx">Zrušit</button></div></div>';
     else h+='<button class="mrow" data-a="medit" data-mw="'+w[0]+'"><span>'+w[1]+'</span><b>'+(o?esc(o.text):'<i>Napiš svůj hlavní cíl</i>')+'</b>'+(o&&o.coach?'<em>upravil trenér</em>':'')+'</button>'});
-  if(!RACES){run('apiRaces',KEY).then(function(r){RACES=r;if(TAB==='prehled')draw()}).catch(function(){RACES={upcoming:[],results:[]}})}
-  else{var U=RACES.upcoming||[],Rz=(RACES.results||[]).slice(0,3);
-    h+='<div class="lsub" style="margin-top:12px">Moje závody <small>z Dráhy</small></div>';
-    if(!U.length&&!Rz.length)h+='<p class="foot" style="margin:4px 0 0">Až se v Dráze přihlásíš na závod, objeví se tady.</p>';
-    U.slice(0,2).forEach(function(x){var dn=Math.round((fromIso(x.iso)-fromIso(I.today))/864e5);h+='<div class="rc up"><div class="rcd"><b>'+(dn===0?'dnes':dn===1?'zítra':'za '+dn+' dní')+'</b><small>'+dm(x.iso)+'</small></div><div><b>'+esc(x.name)+'</b><small>'+esc(x.place)+' · '+esc(x.events.join(', '))+'</small></div></div>'});
-    Rz.forEach(function(x){h+='<div class="rc"><div class="rcd"><small>'+dm(x.iso)+'</small></div><div><b>'+esc(x.event)+' '+esc(x.result)+(x.unit?' '+esc(x.unit):'')+(x.pb?' <span class="pbt">osobák 🎉</span>':'')+'</b><small>'+esc(x.name)+(x.rank?' · '+esc(x.rank)+'. místo':'')+'</small></div></div>'})}
+  return h+'</div>'}
+var RK='rok',ROFF=0,RCF='',RCT='';
+function rRange(){var o={k:PK,f:POFF,a:PCF,b:PCT};PK=RK;POFF=ROFF;PCF=RCF;PCT=RCT;var r=perRange();RCF=PCF;RCT=PCT;PK=o.k;POFF=o.f;PCF=o.a;PCT=o.b;return r}
+function racesCard(){var R=rRange(),h='<div class="card rcs"><div class="lab" style="margin-top:0">Moje závody <small style="text-transform:none;letter-spacing:0;font-weight:400">z Dráhy</small></div>';
+  h+='<div class="per sm">'+[['tyden','Týden'],['mesic','Měsíc'],['rok','Rok'],['vlastni','Vlastní']].map(function(p){return '<button class="'+(RK===p[0]?'on':'')+'" data-rk="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div>';
+  if(RK==='vlastni')h+='<div class="pnav pc"><input type="date" id="rcf" value="'+R[0]+'"><span>–</span><input type="date" id="rct" value="'+R[1]+'"></div>';
+  else h+='<div class="pnav"><button data-roff="-1" aria-label="Předchozí">‹</button><b>'+esc(R[2])+'</b><button data-roff="1" aria-label="Další">›</button></div>';
+  if(!RACES){run('apiRaces',KEY).then(function(r){RACES=r;if(TAB==='prehled')draw()}).catch(function(){RACES={upcoming:[],results:[]}});return h+'<p class="foot">Načítám…</p></div>'}
+  var U=(RACES.upcoming||[]).filter(function(x){return x.iso>=R[0]&&x.iso<=R[1]}),Rz=(RACES.results||[]).filter(function(x){return x.iso>=R[0]&&x.iso<=R[1]});
+  if(!U.length&&!Rz.length)return h+'<p class="foot" style="margin:4px 0 0">V tomhle období žádný závod. Až se v Dráze přihlásíš na závod, objeví se tady.</p></div>';
+  if(U.length){h+='<div class="lsub">Čeká mě</div>';U.forEach(function(x){var dn=Math.round((fromIso(x.iso)-fromIso(I.today))/864e5);h+='<div class="rc up"><div class="rcd"><b>'+(dn===0?'dnes':dn===1?'zítra':'za '+dn+' dní')+'</b><small>'+dm(x.iso)+'</small></div><div><b>'+esc(x.name)+'</b><small>'+esc(x.place)+' · '+esc(x.events.join(', '))+'</small></div></div>'})}
+  if(Rz.length){var pb=Rz.filter(function(x){return x.pb}).length;h+='<div class="lsub" style="margin-top:8px">Výsledky <small>'+Rz.length+'× start'+(pb?' · '+pb+'× osobák':'')+'</small></div>';Rz.forEach(function(x){h+='<div class="rc"><div class="rcd"><small>'+dm(x.iso)+'</small></div><div><b>'+esc(x.event)+' '+esc(x.result)+(x.unit?' '+esc(x.unit):'')+(x.pb?' <span class="pbt">osobák 🎉</span>':'')+'</b><small>'+esc(x.name)+(x.rank?' · '+esc(x.rank)+'. místo':'')+'</small></div></div>'})}
   return h+'</div>'}
 var PK='mesic',POFF=0,PCF='',PCT='',MESN=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
 function perRange(){var t=I.today,d=fromIso(t);
@@ -1100,7 +1107,7 @@ function lineSvg(B,key,lo,hi,good,u,inv){var P=B.filter(function(b){return !b.fu
   return '<svg viewBox="0 0 '+W+' '+H+'" class="crv">'+o+'</svg>'}
 function drawStats(){
   var h=head(),R=perRange();
-  h+=seasonCard();
+  h+=seasonCard()+racesCard()+'<div class="lab" style="margin-top:16px">Trénink</div>';
   h+='<div class="per">'+[['tyden','Týden'],['mesic','Měsíc'],['rok','Rok'],['vlastni','Vlastní']].map(function(p){return '<button class="'+(PK===p[0]?'on':'')+'" data-pk="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div>';
   if(PK==='vlastni')h+='<div class="pnav pc"><input type="date" id="pcf" value="'+R[0]+'" max="'+I.today+'"><span>–</span><input type="date" id="pct" value="'+R[1]+'" max="'+I.today+'"></div>';
   else h+='<div class="pnav"><button data-poff="-1" aria-label="Předchozí">‹</button><b>'+esc(R[2])+'</b><button data-poff="1"'+(POFF>=0?' disabled':'')+' aria-label="Další">›</button></div>';
@@ -1267,6 +1274,8 @@ document.addEventListener('click',function(e){
   if(d.fbt){fbType=d.fbt;var keep=(document.getElementById('fbx')||{}).value||'';draw();var fx=document.getElementById('fbx');if(fx){fx.value=keep}return}
   if(d.a==='fbsend'){var tx=document.getElementById('fbx').value.trim();if(tx.length<2){alertBox('Napiš aspoň pár slov.');return}b.disabled=true;b.textContent='Posílám…';
     run('apiFeedback',KEY,fbType,tx).then(function(r){FB=r;draw();alertBox('Díky, trenér to uvidí ✓')}).catch(function(m){b.disabled=false;b.textContent='Poslat trenérovi';alertBox(m)});return}
+  if(d.rk){RK=d.rk;ROFF=0;draw();return}
+  if(d.roff){ROFF+=+d.roff;draw();return}
   if(d.pk){PK=d.pk;POFF=0;draw();return}
   if(d.poff){POFF+=+d.poff;if(POFF>0)POFF=0;draw();return}
   if(d.go){if(day(d.go)){sel=d.go;focusNext=d.f||'';draw()}else go(d.go,d.f);return}
@@ -1278,6 +1287,7 @@ document.addEventListener('click',function(e){
   if(d.sl){save({sleep:+d.sl});return}
 });
 document.addEventListener('change',function(e){
+  if(e.target&&(e.target.id==='rcf'||e.target.id==='rct')){var a1=document.getElementById('rcf').value,z1=document.getElementById('rct').value;if(a1&&z1){if(a1>z1){var q1=a1;a1=z1;z1=q1}RCF=a1;RCT=z1;draw()}return}
   if(e.target&&(e.target.id==='pcf'||e.target.id==='pct')){var a=document.getElementById('pcf').value,z=document.getElementById('pct').value;if(a&&z){if(a>z){var q=a;a=z;z=q}PCF=a;PCT=z;draw()}return}
   if(e.target&&e.target.id==='at'){addUnit();return}
   if(e.target&&e.target.id==='gnt'){var op=e.target.options[e.target.selectedIndex],a={u:op.getAttribute('data-u'),pb:op.getAttribute('data-pb')},z=TVZ[a.u||''];document.getElementById('gnu').textContent=a.u||'';document.getElementById('gnv').placeholder=z?'např. '+z[1]:'cíl';document.getElementById('gnz').innerHTML=gnz(a);return}
