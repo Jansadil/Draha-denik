@@ -136,6 +136,7 @@ input,select,textarea,option{color:var(--ink);background-color:var(--panel)}inpu
 .per.sm button{min-height:34px;font-size:13px}.rcs .pnav{margin:8px 0 6px}
 .sgh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.6;margin:10px 0 2px}.sgr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 0;color:inherit;font:inherit;text-align:left;border-radius:0}.sgr span{font-size:15px}.sgr b{font-size:15px}.sgr em{grid-column:1/-1;font-style:normal;font-size:12px;color:var(--acc,#494fdf)}.sgf{display:grid;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.sgf input{flex:1;min-width:0;font-size:16px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .sgrt{grid-template-columns:minmax(0,1fr) auto 40px!important;align-items:center!important}.sgrt span small{display:block;font-size:12px;opacity:.6}.sgrt svg.ring{width:40px;height:40px}.sgt{font-size:14px;font-weight:600}
+.msgc{border-left:4px solid var(--acc,#494fdf)}.msgh{display:flex;align-items:center;gap:8px;margin-bottom:2px}.msgh b{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc,#494fdf)}.msr{padding:10px 0;border-bottom:1px solid var(--line)}.msr:last-of-type{border-bottom:0}.msr p{margin:4px 0 8px;font-size:15px;line-height:1.45}.mst{display:flex;align-items:center;gap:8px}.msk{font-size:13px;font-weight:700;opacity:.7}.msrx{margin-left:auto;font-size:16px}.mrb{display:flex;gap:6px;flex-wrap:wrap}.mrb button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:5px 10px;font:inherit;font-size:14px;min-height:34px}.mrb button.on{background:var(--acc,#494fdf);border-color:var(--acc,#494fdf);color:#fff}.msr.done .mrb button:not(.on){opacity:.45}.msgall{display:block;margin-top:6px}.msgbar{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;width:100%;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:14px;padding:12px 14px;margin-bottom:12px;font:inherit;text-align:left}.msgbar small{opacity:.6}.msgbar b{opacity:.5;font-size:18px}.nav2{margin:2px 0 6px}
 :root:root:root{--bg:#f4f4f4;--panel:#fff;--ink:#171a1d;--mute:#6b6f76;--line:#e3e3e6;--acc:#494fdf;--accs:#e9eafc;--off:#ebebee;--ok:#1f8a4c;--okbg:#e4f4ea;--no:#d32f3f;--nobg:#fde7e9}
 @media(prefers-color-scheme:dark){:root:root:root:not([data-theme=light]){--bg:#000;--panel:#161719;--ink:#f8f8f8;--mute:#8e9096;--line:#2a2c30;--acc:#6a70ff;--accs:#1d1f3d;--off:#1f2125;--ok:#5fd08e;--okbg:#11291b;--no:#ff7a84;--nobg:#34151a}}
 :root:root:root[data-theme=dark]{--bg:#000;--panel:#161719;--ink:#f8f8f8;--mute:#8e9096;--line:#2a2c30;--acc:#6a70ff;--accs:#1d1f3d;--off:#1f2125;--ok:#5fd08e;--okbg:#11291b;--no:#ff7a84;--nobg:#34151a}
@@ -161,7 +162,7 @@ var AF=function(t,x){var y=new Date(T);y.setDate(y.getDate()-(t===DM.me?2:1));va
  if(free){x[3]=q<.15?'SAMA SPLNĚNO':'VOLNO';if(x[3]!=='VOLNO'){x[4]=35;x[5]=4}}else{x[3]=q<.82?'SPLNĚNO':q<.93?'SPLNĚNO ČÁSTEČNĚ':'NESPLNĚNO';if(x[3]!=='NESPLNĚNO'){x[4]=[75,80,90,90,100][Math.floor(q*997)%5];x[5]=5+Math.floor(q*991)%4}else x[4]=0}
  x[8]=2+Math.floor(q*977)%3;x[9]=7+Math.floor(q*983)%5*.5;return x};
 var mkRows=function(t){var r=[['Datum','Zaměření','Trénink','Aktivita','Délka','Náročnost','Zatížení','Poznámky','Ráno','Spánek',t===DM.me?DM.fb:'']];
- var CM={'2026-12-11':'Super pátek, tempo jsi držela výborně.','2026-12-14':'Pěkně. Stupňované ať jsou opravdu volné, ve středu jdou starty.'};DM.rows[t].forEach(function(x){var y=AF(t,x.slice());if(t===DM.me&&CM[x[0]]){while(y.length<10)y.push('');y[10]=CM[x[0]]}y[0]=dd(x[0]);r.push(y);if(y[0].getDay()===0)r.push([])});return r};
+ var CM={'2026-11-18':'Dobrý start do bloku, hlídej kotník při odrazech.','2026-11-27':'Rovinky byly rychlé, příště delší pauzy.','2026-12-04':'Pozor na spánek před sobotou, ať jsi čerstvá.','2026-12-11':'Super pátek, tempo jsi držela výborně.','2026-12-14':'Pěkně. Stupňované ať jsou opravdu volné, ve středu jdou starty.'};DM.rows[t].forEach(function(x){var y=AF(t,x.slice());if(t===DM.me&&CM[x[0]]){while(y.length<10)y.push('');y[10]=CM[x[0]]}y[0]=dd(x[0]);r.push(y);if(y[0].getDay()===0)r.push([])});return r};
 var Z=[['Datum','Atlet','Test','Výsledek','Jednotka','Poznámka']].concat(DM.Z.map(function(z){return [dd(z[0]),z[1],z[2],z[3],z[4]]}));
 var ZS=mkSheet('Záznamy testů',Z),LS=mkSheet('Seznam testů',DM.L);var plan={getSheetByName:function(n){return n==='Záznamy testů'?ZS:n==='Seznam testů'?LS:null}};
 var q=[['Odesláno','Atlet','Den tréninku','Typ','Trénink (napsal atlet)','Délka (min)','Náročnost 1–10','Poznámka atleta','Stav','Poznámka trenéra','Vyřízeno','ID'],
@@ -169,13 +170,13 @@ var q=[['Odesláno','Atlet','Den tréninku','Typ','Trénink (napsal atlet)','Dé
 var fbs=[['Kdy','Atlet','Typ','Text','Odpověď trenéra'],[dd('2026-12-14'),DM.me,'Nefunguje','Včera mi nešlo uložit spánek s čárkou.','Díky, opraveno.']];
 var sheets=DM.tabs.map(function(t){return mkSheet(t,SAVED&&SAVED[t]?SAVED[t].map(function(r){return (r||[]).map(rv)}):mkRows(t))});
 sheets.push(mkSheet('Přístupy',[['A','B','C','D'],[DM.me,'abcdef0123456789abcd','','ANO']]));
-sheets.push(mkSheet('Závody (z Dráhy)',DM.races),mkSheet('Cíle',SAVED&&SAVED.g?SAVED.g.map(function(r){return (r||[]).map(rv)}):DM.goals),mkSheet('Rekordy (z plánu)',DM.rek),mkSheet('Ke schválení',SAVED&&SAVED.q?SAVED.q.map(function(r){return (r||[]).map(rv)}):q),mkSheet('Zpětná vazba',SAVED&&SAVED.f?SAVED.f.map(function(r){return (r||[]).map(rv)}):fbs));
+sheets.push(mkSheet('Závody (z Dráhy)',DM.races),mkSheet('Reakce',SAVED&&SAVED.r?SAVED.r.map(function(r){return (r||[]).map(rv)}):[['Kdy','Atlet','Klíč zprávy','Datum zprávy','Zpráva','Reakce']]),mkSheet('Cíle',SAVED&&SAVED.g?SAVED.g.map(function(r){return (r||[]).map(rv)}):DM.goals),mkSheet('Rekordy (z plánu)',DM.rek),mkSheet('Ke schválení',SAVED&&SAVED.q?SAVED.q.map(function(r){return (r||[]).map(rv)}):q),mkSheet('Zpětná vazba',SAVED&&SAVED.f?SAVED.f.map(function(r){return (r||[]).map(rv)}):fbs));
 window.__applyPlan=function(P){var ti=FI(T);sheets.forEach(function(sh){var n=sh.getName().split(' ')[0],pl=P[n];if(!pl||DM.tabs.indexOf(sh.getName())<0)return;var L=sh.getLastRow();var V=sh.getRange(1,1,L,4).getValues();
  for(var r=1;r<L;r++){var d=V[r][0];if(!(d instanceof Date))continue;var iso=FI(d),x=pl[iso];if(!x)continue;if(iso<ti&&V[r][3])continue;if(V[r][2]==='nechodí')continue;sh.getRange(r+1,2,1,2).setValues([[x.focus,x.text]])}})};
 window.__setTests=function(Zv,Lv){var pd=function(x){var m=String(x).match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):x};
  if(Zv&&Zv.length>1){Z.length=0;Zv.forEach(function(r,i){Z.push(i===0?r:[pd(r[0]),r[1],r[2],parseFloat(String(r[3]).replace(',','.')),r[4],r[5]||''])})}
  if(Lv&&Lv.length>1){DM.L.length=0;Lv.forEach(function(r){DM.L.push(r)})}};
-window.__demoSave=function(){try{var o={};var g=function(n){return sheets.filter(function(s){return s.getName()===n})[0]};o[DM.me]=g(DM.me).getRange(1,1,g(DM.me).getLastRow(),11).getValues();var Q=g('Ke schválení');if(Q)o.q=Q.getRange(1,1,Q.getLastRow(),12).getValues();var F=g('Zpětná vazba');if(F)o.f=F.getRange(1,1,F.getLastRow(),5).getValues();var G=g('Cíle');if(G)o.g=G.getRange(1,1,G.getLastRow(),6).getValues();localStorage.setItem('demo.ath.v4',JSON.stringify(o))}catch(e){}};
+window.__demoSave=function(){try{var o={};var g=function(n){return sheets.filter(function(s){return s.getName()===n})[0]};o[DM.me]=g(DM.me).getRange(1,1,g(DM.me).getLastRow(),11).getValues();var Q=g('Ke schválení');if(Q)o.q=Q.getRange(1,1,Q.getLastRow(),12).getValues();var F=g('Zpětná vazba');if(F)o.f=F.getRange(1,1,F.getLastRow(),5).getValues();var G=g('Cíle');if(G)o.g=G.getRange(1,1,G.getLastRow(),6).getValues();var Rr=g('Reakce');if(Rr)o.r=Rr.getRange(1,1,Rr.getLastRow(),6).getValues();localStorage.setItem('demo.ath.v4',JSON.stringify(o))}catch(e){}};
 var P={RELEASED_UNTIL:'2027-01-31',SHOW_PLAN:'vse',SHOW_GROUP:'ano'};window.__setShow=function(m,g){P.SHOW_PLAN=m;if(g!=null)P.SHOW_GROUP=g};
 window.SpreadsheetApp={openById:function(){return plan},getActive:function(){return {getSheets:function(){return sheets},getSheetByName:function(n){return sheets.filter(function(s){return s.getName()===n})[0]||null},getName:function(){return 'Tréninkový deník 2026/27'},insertSheet:function(n){var x=mkSheet(n,[]);sheets.push(x);return x},getSpreadsheetTimeZone:function(){return 'Europe/Prague'}}},flush:function(){}};
 window.Utilities={formatDate:function(d){var p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())},getUuid:function(){return 'x'}};
@@ -432,6 +433,7 @@ function initFor_(a) {
     records: records_(a.label),
     proposals: myProposals_(a.label.trim()),
     season: seasonGoals_(a.label),
+    reactions: reactions_(a.label),
     stats: { minutesMonth: mins, sessionsMonth: ses, donePct: all ? Math.round(100 * done / all) : null, streak: streak,
       minutesWeek: wmin, sleep7: sl.length ? Math.round(10 * sl.reduce(function (p, q) { return p + q; }, 0) / sl.length) / 10 : null }
   };
@@ -633,6 +635,33 @@ function goals_(label) {
   });
   return out;
 }
+/* ---------- reakce atleta na zprávy od trenéra (list „Reakce“: Kdy | Atlet | Klíč zprávy | Datum zprávy | Zpráva | Reakce) ----------
+   Trenér tak vidí, že atlet zprávu četl (✓) nebo jak na ni reagoval. */
+function reactSheet_(create) {
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Reakce');
+  if (!sh && create) { sh = ss.insertSheet('Reakce'); sh.getRange(1, 1, 1, 6).setValues([['Kdy', 'Atlet', 'Klíč zprávy', 'Datum zprávy', 'Zpráva', 'Reakce']]).setFontWeight('bold'); sh.setFrozenRows(1); }
+  return sh;
+}
+function reactions_(label) {
+  var sh = reactSheet_(false), out = {};
+  if (!sh || sh.getLastRow() < 2) return out;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().forEach(function (r) { if (String(r[1]).trim() === String(label).trim() && String(r[2])) out[String(r[2])] = String(r[5]); });
+  return out;
+}
+function apiReact(k, key, iso, text, emoji) {
+  var a = must_(k), label = a.label.trim();
+  key = String(key || '').slice(0, 120); emoji = String(emoji || '').slice(0, 8);
+  if (!key) throw new Error('Chybí zpráva.');
+  var lock = LockService.getDocumentLock(); lock.waitLock(10000);
+  try {
+    var sh = reactSheet_(true), n = sh.getLastRow(), rows = n > 1 ? sh.getRange(2, 1, n - 1, 3).getValues() : [], row = 0;
+    for (var i = 0; i < rows.length; i++) if (String(rows[i][1]).trim() === label && String(rows[i][2]) === key) { row = i + 2; break; }
+    if (!row) row = n + 1;
+    sh.getRange(row, 1, 1, 6).setValues([[new Date(), label, key, String(iso || ''), String(text || '').slice(0, 300), emoji]]);
+    return reactions_(label);
+  } finally { lock.releaseLock(); }
+}
+
 /* cíle sezóny: libovolný počet řádků, list „Cíle“: A Atlet | B „Sezóna: hala“ / „Sezóna: venku“ | C výkon (text, např. „7,85 s“) | D Nastaveno | E Kdo nastavil | F Disciplína */
 function seasonGoals_(label) {
   var sh = goalsSheet_(false), out = [];
@@ -920,7 +949,7 @@ function decide_(id, state, reply, edits) {
 </script>
 <script>
 window.google={script:{get run(){var o={s:null,f:null};var px=new Proxy(o,{get:function(t,k){if(k==='withSuccessHandler')return function(fn){t.s=fn;return px};if(k==='withFailureHandler')return function(fn){t.f=fn;return px};
- return function(){var a=[].slice.call(arguments);setTimeout(function(){try{var r=JSON.parse(JSON.stringify(window[k].apply(null,a)));if(/^api(Save|Propose|Feedback$|SetGoal|SetSeason|AddTest)/.test(k)&&window.__demoSave)window.__demoSave();t.s&&t.s(r)}catch(e){t.f&&t.f(e)}},120)}}});return px}}};
+ return function(){var a=[].slice.call(arguments);setTimeout(function(){try{var r=JSON.parse(JSON.stringify(window[k].apply(null,a)));if(/^api(Save|Propose|Feedback$|SetGoal|SetSeason|React|AddTest)/.test(k)&&window.__demoSave)window.__demoSave();t.s&&t.s(r)}catch(e){t.f&&t.f(e)}},120)}}});return px}}};
 </script>
 <script>
 /* plán → deník: text tréninku pro atleta (sloupec podle jména v 2. řádku plánu) */
@@ -1001,6 +1030,16 @@ function tipFor(x){var txt=(x.focus||'')+' '+(x.plan||'');for(var i=0;i<TIPS.len
 function tabs(){return '<div class="tabs">'+[['den','Deník'],['prehled','Přehled'],['testy','Testy'],['skupina','Skupina'],['napady','Nápady']].filter(function(t){return t[0]!=='skupina'||I.showGroup!==false}).map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
 function head(){return '<div class="top"><h1>Deník</h1><div class="who"><b>'+esc(I.name)+'</b> · '+dm(I.today)+'</div><button class="gear" data-a="look" aria-label="Nastavení">⋯</button></div>'+(LOOK?lookBox():'')+tabs()}
 var LOOK=false,ACCS=['#c8371e','#2f6fd6','#1f9d6b','#8a4fd8','#e0761b','#d6336c','#141210'];
+var MSGV=false,REACTS=[['✓','Přečteno'],['👍',''],['💪',''],['❤️',''],['❓','']];
+function allMsgs(){var N=[];(I.rows||[]).forEach(function(r){if(r.coach)N.push({k:'c'+r.iso,iso:r.iso,t:r.coach})});
+  (I.proposals||[]).forEach(function(p){if(p.state&&p.state!=='ČEKÁ')N.push({k:'p'+p.iso+p.state,iso:p.iso,t:(p.state==='VRÁCENO'?'Vrátil tvůj zápis':p.state==='UPRAVENO'?'Upravil a schválil tvůj zápis':'Schválil tvůj zápis')+' „'+p.text+'“'+(p.reply?' · '+p.reply:'')})});
+  N.sort(function(a,b){return a.iso<b.iso?1:-1});
+  if(I.feedback)N.unshift({k:'f'+String(I.feedback).length+String(I.feedback).slice(0,20),iso:'',t:I.feedback});return N}
+function msgRow(n){var r=(I.reactions||{})[n.k];return '<div class="msr'+(r?' done':'')+'"><div class="mst">'+(n.iso?'<button class="lk2" data-go="'+n.iso+'">'+DN[wd(n.iso)]+' '+dm(n.iso)+'</button>':'<span class="msk">Celkově</span>')+(r?'<span class="msrx">'+esc(r)+'</span>':'')+'</div><p>'+esc(n.t).split(String.fromCharCode(10)).join('<br>')+'</p><div class="mrb">'+REACTS.map(function(x){return '<button class="'+(r===x[0]?'on':'')+'" data-rx="'+esc(n.k)+'" data-re="'+x[0]+'" data-ri="'+n.iso+'">'+x[0]+(x[1]?' '+x[1]:'')+'</button>'}).join('')+'</div></div>'}
+function drawMsgs(){var M=allMsgs(),h=head()+'<div class="nav2"><button class="lk2" data-a="msgx">‹ Zpět do deníku</button></div><div class="lab" style="margin-top:4px">Zprávy od trenéra</div>';
+  if(!M.length)h+='<p class="foot">Zatím ti trenér nic nenapsal.</p>';
+  var last='';M.forEach(function(n){var mo=n.iso?n.iso.slice(0,7):'';if(mo!==last){h+='<div class="sgh">'+(n.iso?['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'][+mo.slice(5)-1]+' '+mo.slice(0,4):'Celková zpětná vazba')+'</div>';last=mo}h+='<div class="card msgc" style="padding:4px 14px;margin-bottom:8px">'+msgRow(n)+'</div>'});
+  document.getElementById('app').innerHTML=h}
 function pref(k,v){try{if(v===undefined)return localStorage.getItem('dk.'+k);localStorage.setItem('dk.'+k,v)}catch(e){return null}}
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function curTheme(){var t=pref('theme');return t==='light'||t==='dark'?t:(sysDark()?'dark':'light')}
@@ -1009,16 +1048,16 @@ function lookBox(){var th=curTheme();return '<div class="card look"><div class="
 document.addEventListener('DOMContentLoaded',applyLook);applyLook();
 function draw(){
   if(TAB==='skupina'&&I.showGroup===false)TAB='den';
+  if(MSGV&&TAB==='den')return drawMsgs();
   if(TAB==='prehled')return drawStats();
   if(TAB==='testy')return drawTests();
   if(TAB==='skupina')return drawGroup();
   if(TAB==='napady')return drawFb();
   var h=head();
-  var NEWS=[],from14=add(I.today,-14);
-  (I.rows||[]).forEach(function(r){if(r.coach&&r.iso>=from14)NEWS.push({k:'c'+r.iso,iso:r.iso,t:r.coach})});
-  (I.proposals||[]).forEach(function(p){if(p.state&&p.state!=='ČEKÁ'&&p.iso>=from14)NEWS.push({k:'p'+p.iso+p.state,iso:p.iso,t:(p.state==='VRÁCENO'?'Vrátil tvůj zápis':p.state==='UPRAVENO'?'Upravil a schválil tvůj zápis':'Schválil tvůj zápis')+' „'+p.text+'“'+(p.reply?' · '+p.reply:'')})});
-  NEWS.sort(function(a,b){return a.iso<b.iso?1:-1});var seen=pref('seen')||'',fresh=NEWS.filter(function(n){return n.k>seen.slice(0,0)&&(n.iso+n.k)>seen});
-  if(I.feedback||NEWS.length)h+='<details class="fb2"'+(fresh.length?' open':'')+'><summary><b>Od trenéra</b>'+(fresh.length?'<i class="nw">'+fresh.length+' nové</i>':'')+' <span>'+esc(NEWS.length?NEWS[0].t:I.feedback.split('\n')[0])+'</span></summary><div>'+NEWS.map(function(n){return '<p class="nwi"><button class="lk2" data-go="'+n.iso+'">'+DN[wd(n.iso)]+' '+dm(n.iso)+'</button> '+esc(n.t)+'</p>'}).join('')+(I.feedback?'<p class="nwi">'+esc(I.feedback)+'</p>':'')+(fresh.length?'<button class="lk2" data-a="seen" data-k="'+esc(fresh[0].iso+fresh[0].k)+'">Přečteno</button>':'')+'</div></details>';
+  var M=allMsgs(),RE=I.reactions||{},UN=M.filter(function(n){return !RE[n.k]});
+  if(M.length){
+    if(UN.length)h+='<div class="card msgc"><div class="msgh"><b>Od trenéra</b><i class="nw">'+UN.length+' '+(UN.length===1?'nová':UN.length<5?'nové':'nových')+'</i></div>'+UN.slice(0,3).map(msgRow).join('')+(UN.length>1?'<button class="gbtn wide" data-a="readall">✓ Označit vše jako přečtené</button>':'')+'<button class="lk2 msgall" data-a="msgs">Všechny zprávy od trenéra ('+M.length+') →</button></div>';
+    else h+='<button class="msgbar" data-a="msgs"><span>💬 Zprávy od trenéra</span><small>'+M.length+' · vše přečteno</small><b>›</b></button>'}
   var todo=I.todo||[];
   if(todo.length){var n=todo.reduce(function(a,t){return a+t.miss.length},0);
     h+='<div class="todo2"><b>Chybí doplnit · '+n+'</b><div class="tchips">'+todo.map(function(t){return '<button data-go="'+t.iso+'" data-f="'+t.miss[0]+'"><b>'+(t.iso===I.today?'dnes':DN[wd(t.iso)]+' '+dm(t.iso))+'</b><span>'+esc(t.miss.join(', '))+'</span></button>'}).join('')+'</div></div>'}
@@ -1269,7 +1308,10 @@ document.addEventListener('click',function(e){
   if(d.pain){var px=day(sel),pc=painSplit(px.note),L=pc[0].slice(),ix=L.indexOf(d.pain);if(d.pain==='ne')L=[];else if(ix>=0)L.splice(ix,1);else L.push(d.pain);save({note:painJoin(L,pc[1])});return}
   if(d.a==='voltr'){VOLX[sel]=1;draw();return}
   if(d.a==='volok'){save({act:'VOLNO'});return}
-  if(d.a==='seen'){pref('seen',d.k);draw();return}
+  if(d.a==='readall'){var U2=allMsgs().filter(function(n){return !(I.reactions||{})[n.k]});I.reactions=I.reactions||{};U2.forEach(function(n){I.reactions[n.k]='✓'});draw();U2.reduce(function(pr,n){return pr.then(function(){return run('apiReact',KEY,n.k,n.iso||'',n.t||'','✓')})},Promise.resolve()).then(function(r){if(r)I.reactions=r}).catch(function(m){alertBox(m)});return}
+  if(d.a==='msgs'){MSGV=true;draw();scrollTo(0,0);return}
+  if(d.a==='msgx'){MSGV=false;draw();scrollTo(0,0);return}
+  if(d.rx){var M2=allMsgs().filter(function(n){return n.k===d.rx})[0]||{},cur=(I.reactions||{})[d.rx],em=cur===d.re?'':d.re;I.reactions=I.reactions||{};if(em)I.reactions[d.rx]=em;else delete I.reactions[d.rx];draw();run('apiReact',KEY,d.rx,M2.iso||'',M2.t||'',em).then(function(r){I.reactions=r}).catch(function(m){alertBox(m)});return}
   if(d.a==='addt'){ADD=true;draw();return}
   if(d.a==='acancel'){ADD=false;draw();return}
   if(d.a==='asave'){var tn=document.getElementById('at').value,ad=document.getElementById('ad').value,av=document.getElementById('av').value.trim();if(!av){alertBox('Napiš výsledek.');return}
@@ -1290,7 +1332,7 @@ document.addEventListener('click',function(e){
   if(d.a==='gaddx'){GADD=false;draw();return}
   if(d.a==='gaddsave'){var gt=document.getElementById('gnt').value,gv2=document.getElementById('gnv').value.trim();if(!gv2){alertBox('Napiš cíl.');return}GADD=false;SGE=-1;var ex=TS.tests.some(function(t){return t.test===gt});if(!ex){var av2=(TS.available||[]).filter(function(a){return a.test===gt})[0]||{};TS.tests.push({test:gt,u:av2.u||'',low:!!av2.low,pb:null,hist:[],goal:null})}setGoal(gt,gv2);return}
   if(d.a==='gadd'){var tn=document.getElementById('gnew').value,av=(TS.available||[]).filter(function(a){return a.test===tn})[0]||{};TS.tests.push({test:tn,u:av.u||'',low:!!av.low,pb:null,hist:[],goal:null});GEDIT=tn;draw();return}
-  if(d.tab){TAB=d.tab;draw();scrollTo(0,0);return}
+  if(d.tab){MSGV=false;TAB=d.tab;draw();scrollTo(0,0);return}
   if(d.gw){gmon=add(gmon,+d.gw);gsel=null;draw();return}
   if(d.gc){gsel=d.gc;draw();var gd=document.getElementById('gdet');if(gd)gd.scrollIntoView({behavior:'smooth',block:'nearest'});return}
   if(d.fbt){fbType=d.fbt;var keep=(document.getElementById('fbx')||{}).value||'';draw();var fx=document.getElementById('fbx');if(fx){fx.value=keep}return}

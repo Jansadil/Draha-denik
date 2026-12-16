@@ -48,6 +48,11 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 - **Moje cíle** (nahoře v Přehledu atleta): libovolný počet řádků disciplína + výkon, rozdělené na Hala / Venku. Ukládá se do listu „Cíle“ jako řádky „Sezóna: hala“ / „Sezóna: venku“ (API `apiSetSeason`). Trenér je vidí a upraví na kartě atleta.
 - **Moje závody** jsou připravené na napojení z Dráhy: `apiRaces` v `Kod.gs` vrací `{ upcoming: [{iso, name, place, events}], results: [{iso, name, event, result, unit, rank, pb}] }`. V ukázce čte list „Závody (z Dráhy)“ se smyšlenými závody. **Dráha sem dodá vlastní kalendář přihlášek a výsledky.**
 
+## Zprávy od trenéra
+
+- V deníku atleta nahoře jsou nepřečtené zprávy (vzkaz ke dni, celková zpětná vazba, schválení zápisu). U každé atlet ťukne ✓ Přečteno nebo reakci 👍 💪 ❤️ ❓, případně „Označit vše jako přečtené“. Přečtené zmizí, celá historie je pod „Všechny zprávy od trenéra“.
+- Reakce se ukládají do listu „Reakce“ (Kdy | Atlet | Klíč zprávy | Datum zprávy | Zpráva | Reakce, API `apiReact`), aby trenér viděl, že atlet zprávu četl. **V Dráze zobrazit reakci u zprávy v trenérské části.**
+
 ## Spuštění
 
 Stačí otevřít `trener/index.html` nebo `atlet/index.html` v prohlížeči (ideálně mobilní zobrazení). Bez prostředí Claude poběží s vestavěnými ukázkovými daty.

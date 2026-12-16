@@ -245,6 +245,7 @@ function initFor_(a) {
     records: records_(a.label),
     proposals: myProposals_(a.label.trim()),
     season: seasonGoals_(a.label),
+    reactions: reactions_(a.label),
     stats: { minutesMonth: mins, sessionsMonth: ses, donePct: all ? Math.round(100 * done / all) : null, streak: streak,
       minutesWeek: wmin, sleep7: sl.length ? Math.round(10 * sl.reduce(function (p, q) { return p + q; }, 0) / sl.length) / 10 : null }
   };
@@ -446,6 +447,33 @@ function goals_(label) {
   });
   return out;
 }
+/* ---------- reakce atleta na zprávy od trenéra (list „Reakce“: Kdy | Atlet | Klíč zprávy | Datum zprávy | Zpráva | Reakce) ----------
+   Trenér tak vidí, že atlet zprávu četl (✓) nebo jak na ni reagoval. */
+function reactSheet_(create) {
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Reakce');
+  if (!sh && create) { sh = ss.insertSheet('Reakce'); sh.getRange(1, 1, 1, 6).setValues([['Kdy', 'Atlet', 'Klíč zprávy', 'Datum zprávy', 'Zpráva', 'Reakce']]).setFontWeight('bold'); sh.setFrozenRows(1); }
+  return sh;
+}
+function reactions_(label) {
+  var sh = reactSheet_(false), out = {};
+  if (!sh || sh.getLastRow() < 2) return out;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().forEach(function (r) { if (String(r[1]).trim() === String(label).trim() && String(r[2])) out[String(r[2])] = String(r[5]); });
+  return out;
+}
+function apiReact(k, key, iso, text, emoji) {
+  var a = must_(k), label = a.label.trim();
+  key = String(key || '').slice(0, 120); emoji = String(emoji || '').slice(0, 8);
+  if (!key) throw new Error('Chybí zpráva.');
+  var lock = LockService.getDocumentLock(); lock.waitLock(10000);
+  try {
+    var sh = reactSheet_(true), n = sh.getLastRow(), rows = n > 1 ? sh.getRange(2, 1, n - 1, 3).getValues() : [], row = 0;
+    for (var i = 0; i < rows.length; i++) if (String(rows[i][1]).trim() === label && String(rows[i][2]) === key) { row = i + 2; break; }
+    if (!row) row = n + 1;
+    sh.getRange(row, 1, 1, 6).setValues([[new Date(), label, key, String(iso || ''), String(text || '').slice(0, 300), emoji]]);
+    return reactions_(label);
+  } finally { lock.releaseLock(); }
+}
+
 /* cíle sezóny: libovolný počet řádků, list „Cíle“: A Atlet | B „Sezóna: hala“ / „Sezóna: venku“ | C výkon (text, např. „7,85 s“) | D Nastaveno | E Kdo nastavil | F Disciplína */
 function seasonGoals_(label) {
   var sh = goalsSheet_(false), out = [];
