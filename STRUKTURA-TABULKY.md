@@ -49,3 +49,11 @@ Pravidlo: trénink dává trenér, atlet jen navrhuje. Po schválení se zapíš
 `A Skupina | B Co atlet uvidí předem (nic / zaměření / celý trénink) | C Atleti vidí ostatní (ano / ne)`
 
 Odtrénované dny vidí atlet vždy celé, volno vždy.
+
+## „Cíle“ (v deníku)
+
+`A Atlet | B Test (nebo „Hlavní cíl – hala“ / „Hlavní cíl – venku“) | C Cíl (číslo, u hlavních cílů text) | D Nastaveno | E Kdo nastavil (atlet / trenér)`
+
+## „Závody (z Drázy)“ – jen ukázka, v Dráze nahradit vlastními daty
+
+`A Datum | B Závod | C Místo | D Disciplína | E Výsledek | F Jednotka | G Umístění | H Osobák (ano) | I Atlet`

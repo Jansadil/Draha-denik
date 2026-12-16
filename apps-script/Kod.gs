@@ -244,6 +244,7 @@ function initFor_(a) {
     rows: rows.map(function (x) { return rowOut_(x, vis); }),
     records: records_(a.label),
     proposals: myProposals_(a.label.trim()),
+    mains: mains_(a.label),
     stats: { minutesMonth: mins, sessionsMonth: ses, donePct: all ? Math.round(100 * done / all) : null, streak: streak,
       minutesWeek: wmin, sleep7: sl.length ? Math.round(10 * sl.reduce(function (p, q) { return p + q; }, 0) / sl.length) / 10 : null }
   };
@@ -308,7 +309,8 @@ function statsOf_(rows, from, to) {
   var avg = function (a) { return a.length ? Math.round(10 * a.reduce(function (p, q) { return p + q; }, 0) / a.length) / 10 : null; };
   var base = S.ses + S.miss;
   return { ses: S.ses, min: S.min, load: Math.round(S.load), pct: base ? Math.round(100 * (S.full + 0.5 * S.part) / base) : null,
-    sleep: avg(S.sl), morning: avg(S.mo), rpe: avg(S.rp), fill: S.days ? Math.round(100 * S.filled / S.days) : null };
+    sleep: avg(S.sl), morning: avg(S.mo), rpe: avg(S.rp), fill: S.days ? Math.round(100 * S.filled / S.days) : null,
+    full: S.full, part: S.part, miss: S.miss };
 }
 
 /* krátká mezipaměť (Google CacheService), aby se přehledy neskládaly pořád znovu */
@@ -317,12 +319,13 @@ function cachePut_(key, val, sec) { try { var s = JSON.stringify(val); if (s.len
 function cacheDrop_(keys) { try { CacheService.getScriptCache().removeAll(keys); } catch (e) {} }
 function mondayOf_(iso) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12); return addDays_(iso, -((d.getDay() + 6) % 7)); }
 
-function apiStats(k, days) {
+function apiStats(k, days, from, to) {
   var me = must_(k);
   days = Number(days) || 0;
-  var key = 'st_' + me.label.trim() + '_' + days, hit = cacheGet_(key);
+  var rx = /^\d{4}-\d\d-\d\d$/, rng = rx.test(String(from)) && rx.test(String(to)) && from <= to;
+  var key = 'st_' + me.label.trim() + '_' + (rng ? from + '_' + to : days), hit = cacheGet_(key);
   if (hit) return hit;
-  var res = statsFor_(me, days);
+  var res = rng ? statsRange_(me, from, to) : statsFor_(me, days);
   cachePut_(key, res, 300);
   return res;
 }
@@ -351,6 +354,33 @@ function statsFor_(me, days) {
     weeks.push({ mon: m0, ses: mm.ses, min: mm.min, sleep: mm.sleep, morning: mm.morning, gses: Math.round(10 * gs) / 10, gmin: Math.round(gm) });
   }
   return { days: days, from: from, me: my, group: group, rank: rank, n: all.length, weeks: weeks };
+}
+
+/* přehled za libovolné období (Týden | Měsíc | Rok | Vlastní): souhrn + průběh po dnech / týdnech / měsících */
+function statsRange_(me, from, to) {
+  var t = todayIso_(), end = to < t ? to : t;
+  var all = athleteSheets_().map(function (sh) { return { label: sh.getName().trim(), rows: readTab_(sh) }; });
+  var mine = all.filter(function (a) { return a.label === me.label.trim(); })[0] || { rows: readTab_(me.sheet) };
+  var each = all.map(function (a) { return statsOf_(a.rows, from, end); }), my = statsOf_(mine.rows, from, end);
+  var keys = ['ses', 'min', 'load', 'rpe', 'pct', 'sleep', 'morning', 'fill'], group = {};
+  keys.forEach(function (key) {
+    var vals = each.map(function (s) { return s[key]; }).filter(function (v) { return v !== null; });
+    group[key] = vals.length ? Math.round(10 * vals.reduce(function (p, q) { return p + q; }, 0) / vals.length) / 10 : null;
+  });
+  var len = Math.round((new Date(to.replace(/-/g, '/')) - new Date(from.replace(/-/g, '/'))) / 864e5) + 1;
+  var unit = len <= 10 ? 'den' : len <= 100 ? 'týden' : 'měsíc', B = [], a = unit === 'týden' ? mondayOf_(from) : from;
+  while (a <= to && B.length < 60) {
+    var b = unit === 'den' ? a : unit === 'týden' ? addDays_(a, 6) : (function () { var p = a.split('-'), d = new Date(+p[0], +p[1], 0, 12); return isoOf_(d); })();
+    if (unit === 'měsíc' && a.slice(8) !== '01') a = a.slice(0, 8) + '01';
+    var x0 = a < from ? from : a, x1 = b > to ? to : b;
+    if (x0 <= t) {
+      var mm = statsOf_(mine.rows, x0, x1 > t ? t : x1), gg = all.map(function (q) { return statsOf_(q.rows, x0, x1 > t ? t : x1); });
+      B.push({ a: x0, b: x1, ses: mm.ses, min: mm.min, full: mm.full, part: mm.part, miss: mm.miss, sleep: mm.sleep, morning: mm.morning,
+        gmin: Math.round(gg.reduce(function (p, s) { return p + s.min; }, 0) / (gg.length || 1)) });
+    } else B.push({ a: x0, b: x1, future: true });
+    a = addDays_(b, 1);
+  }
+  return { from: from, to: to, unit: unit, me: my, group: group, n: all.length, buckets: B };
 }
 
 /* testy: moje historie + pořadí ve skupině (bez jmen ostatních) */
@@ -387,9 +417,9 @@ function apiTests(k) {
       groupAvg: others.length ? others.reduce(function (p, q) { return p + q; }, 0) / others.length : null };
   }).sort(function (a, b) { return a.hist[a.hist.length - 1][0] < b.hist[b.hist.length - 1][0] ? 1 : -1; });
   var G = goals_(label);
-  out.forEach(function (t) { if (G[t.test]) t.goal = G[t.test]; });
+  out.forEach(function (t) { if (G[t.test]) { t.goal = G[t.test]; t.byCoach = !!G['\u0001' + t.test]; } });
   /* cíle u testů, které ještě nemá změřené */
-  Object.keys(G).forEach(function (tn) { if (!tests[tn]) { var I = info[tn] || { u: '', low: false }; out.push({ test: tn, u: I.u, low: I.low, pb: null, hist: [], goal: G[tn], rank: null, of: 0 }); } });
+  Object.keys(G).forEach(function (tn) { if (tn.charAt(0) !== '\u0001' && !tests[tn]) { var I = info[tn] || { u: '', low: false }; out.push({ test: tn, u: I.u, low: I.low, pb: null, hist: [], goal: G[tn], byCoach: !!G['\u0001' + tn], rank: null, of: 0 }); } });
   /* nabídka testů pro atlety: ty, které mají v Seznamu testů ve sloupci H „Ano“ (když nemá žádný, nabídnou se všechny) */
   var names = Object.keys(info), offered = names.filter(function (n) { return info[n].offer; });
   return { ok: true, tests: out, available: (offered.length ? offered : names).map(function (n) { return { test: n, u: info[n].u, low: info[n].low }; }) };
@@ -410,12 +440,58 @@ function goalsSheet_(create) {
 function goals_(label) {
   var sh = goalsSheet_(false), out = {};
   if (!sh || sh.getLastRow() < 2) return out;
-  sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues().forEach(function (r) {
+  sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().forEach(function (r) {
     var v = Number(String(r[2]).replace(',', '.'));
-    if (String(r[0]).trim() === String(label).trim() && String(r[1]).trim() && r[2] !== '' && isFinite(v)) out[String(r[1]).trim()] = v;
+    if (String(r[0]).trim() === String(label).trim() && String(r[1]).trim() && r[2] !== '' && isFinite(v)) { out[String(r[1]).trim()] = v; if (/trenér/i.test(String(r[4]))) out['\u0001' + String(r[1]).trim()] = 1; }
   });
   return out;
 }
+/* hlavní cíle sezóny (volný text): v listu „Cíle“ řádky s testem „Hlavní cíl – hala“ / „Hlavní cíl – venku“ */
+var MAIN_ = { hala: 'Hlavní cíl – hala', venku: 'Hlavní cíl – venku' };
+function mains_(label) {
+  var sh = goalsSheet_(false), out = { hala: null, venku: null };
+  if (!sh || sh.getLastRow() < 2) return out;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().forEach(function (r) {
+    if (String(r[0]).trim() !== String(label).trim()) return;
+    Object.keys(MAIN_).forEach(function (w) { if (String(r[1]).trim() === MAIN_[w] && String(r[2]).trim()) out[w] = { text: String(r[2]).trim(), coach: /trenér/i.test(String(r[4])) }; });
+  });
+  return out;
+}
+function apiSetMain(k, which, text) {
+  var a = must_(k), label = a.label.trim(), name = MAIN_[which];
+  if (!name) throw new Error('Neznámý cíl.');
+  text = String(text || '').trim().slice(0, 140);
+  var lock = LockService.getDocumentLock(); lock.waitLock(10000);
+  try {
+    var sh = goalsSheet_(true), n = sh.getLastRow(), rows = n > 1 ? sh.getRange(2, 1, n - 1, 2).getValues() : [], row = 0;
+    for (var i = 0; i < rows.length; i++) if (String(rows[i][0]).trim() === label && String(rows[i][1]).trim() === name) { row = i + 2; break; }
+    if (!row) { if (!text) return mains_(label); row = n + 1; }
+    sh.getRange(row, 1, 1, 5).setValues([[label, name, text, text ? new Date() : '', 'nastavil atlet']]);
+    return mains_(label);
+  } finally { lock.releaseLock(); }
+}
+
+/* ---------- MOJE ZÁVODY: data přijdou z aplikace Dráha ----------
+   DRÁHA: tady napojit kalendář závodů a výsledky atleta z Drázy (přihlášky, termínovka, výsledky ze svazu).
+   Očekávaný tvar: { source: 'Dráha', upcoming: [{ iso, name, place, events: ['100 m'] }], results: [{ iso, name, event, result, unit, place, pb }] }
+   V ukázce se čte list „Závody (z Drázy)“: Datum | Závod | Místo | Disciplína | Výsledek | Jednotka | Umístění | Osobák (ano) */
+function apiRaces(k) {
+  var a = must_(k), label = a.label.trim(), t = todayIso_(), out = { source: 'Dráha', upcoming: [], results: [] };
+  var sh = SpreadsheetApp.getActive().getSheetByName('Závody (z Drázy)');
+  if (!sh || sh.getLastRow() < 2) return out;
+  var up = {};
+  sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues().forEach(function (r) {
+    if (String(r[8] || label).trim() !== label) return;
+    var d = r[0], iso = d instanceof Date ? isoOf_(d) : parseDm_(String(d));
+    if (!iso) return;
+    if (iso >= t) { var key = iso + '|' + r[1]; (up[key] = up[key] || { iso: iso, name: String(r[1]), place: String(r[2]), events: [] }).events.push(String(r[3])); }
+    else if (r[4] !== '') out.results.push({ iso: iso, name: String(r[1]), place: String(r[2]), event: String(r[3]), result: String(r[4]), unit: String(r[5]), rank: String(r[6]), pb: /ano/i.test(String(r[7])) });
+  });
+  out.upcoming = Object.keys(up).sort().map(function (k2) { return up[k2]; });
+  out.results.sort(function (x, y) { return x.iso < y.iso ? 1 : -1; });
+  return out;
+}
+
 function apiSetGoal(k, test, value) {
   var a = must_(k), label = a.label.trim();
   test = String(test || '').trim().slice(0, 80);
@@ -427,7 +503,7 @@ function apiSetGoal(k, test, value) {
     var sh = goalsSheet_(true), n = sh.getLastRow(), rows = n > 1 ? sh.getRange(2, 1, n - 1, 2).getValues() : [], row = 0;
     for (var i = 0; i < rows.length; i++) if (String(rows[i][0]).trim() === label && String(rows[i][1]).trim() === test) { row = i + 2; break; }
     if (!row) { if (v === '') return { test: test, goal: null }; row = n + 1; }
-    sh.getRange(row, 1, 1, 4).setValues([[label, test, v, v === '' ? '' : new Date()]]);
+    sh.getRange(row, 1, 1, 5).setValues([[label, test, v, v === '' ? '' : new Date(), 'nastavil atlet']]);
     return { test: test, goal: v === '' ? null : v };
   } finally { lock.releaseLock(); }
 }

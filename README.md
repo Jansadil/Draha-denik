@@ -42,6 +42,12 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 - `apps-script/Kod.gs` je skutečný kód původního deníku (Google Apps Script nad tabulkou). Hodí se jako specifikace API:
   `apiInit, apiWeek, apiSave, apiStats, apiTests, apiSetGoal, apiAddTest, apiGroup, apiFeedbackList, apiFeedback, apiProposals, apiPropose` + `onEdit` (schválení trenérem zapíše návrh do deníku). ID tabulky je nahrazeno zástupným `ID_TABULKY_S_PLANEM`.
 
+## Cíle a závody
+
+- **Cíle k testům** si zadává atlet v deníku (Testy → Moje cíle na sezónu → „+ Přidat cíl“). Trenér je vidí na kartě atleta a může je upravit, atlet pak vidí „upravil trenér“. Ukládá se do listu „Cíle“ (Atlet | Test | Cíl | Nastaveno | Kdo nastavil).
+- **Hlavní cíle sezóny** (Hala / Venku, volný text) jsou nahoře v Přehledu atleta. Ve stejném listu „Cíle“ jsou to řádky s testem „Hlavní cíl – hala“ / „Hlavní cíl – venku“ (API `apiSetMain`).
+- **Moje závody** jsou připravené na napojení z Drázy: `apiRaces` v `Kod.gs` vrací `{ upcoming: [{iso, name, place, events}], results: [{iso, name, event, result, unit, rank, pb}] }`. V ukázce čte list „Závody (z Drázy)“ se smyšlenými závody. **Dráha sem dodá vlastní kalendář přihlášek a výsledky.**
+
 ## Spuštění
 
 Stačí otevřít `trener/index.html` nebo `atlet/index.html` v prohlížeči (ideálně mobilní zobrazení). Bez prostředí Claude poběží s vestavěnými ukázkovými daty.
