@@ -52,7 +52,7 @@ Odtrénované dny vidí atlet vždy celé, volno vždy.
 
 ## „Cíle“ (v deníku)
 
-`A Atlet | B Test (nebo „Hlavní cíl – hala“ / „Hlavní cíl – venku“) | C Cíl (číslo, u hlavních cílů text) | D Nastaveno | E Kdo nastavil (atlet / trenér)`
+`A Atlet | B Test (nebo „Sezóna: hala“ / „Sezóna: venku“) | C Cíl (u testu číslo, u sezóny výkon jako text, např. „7,85 s“) | D Nastaveno | E Kdo nastavil (atlet / trenér) | F Disciplína (u sezóny)`
 
 ## „Závody (z Dráhy)“ – jen ukázka, v Dráze nahradit vlastními daty
 

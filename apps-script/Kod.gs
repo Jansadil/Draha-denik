@@ -244,7 +244,7 @@ function initFor_(a) {
     rows: rows.map(function (x) { return rowOut_(x, vis); }),
     records: records_(a.label),
     proposals: myProposals_(a.label.trim()),
-    mains: mains_(a.label),
+    season: seasonGoals_(a.label),
     stats: { minutesMonth: mins, sessionsMonth: ses, donePct: all ? Math.round(100 * done / all) : null, streak: streak,
       minutesWeek: wmin, sleep7: sl.length ? Math.round(10 * sl.reduce(function (p, q) { return p + q; }, 0) / sl.length) / 10 : null }
   };
@@ -432,7 +432,7 @@ function goalsSheet_(create) {
   var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(GOALS);
   if (!sh && create) {
     sh = ss.insertSheet(GOALS);
-    sh.getRange(1, 1, 1, 5).setValues([['Atlet', 'Test', 'Cíl', 'Nastaveno', 'Poznámka']]).setFontWeight('bold');
+    sh.getRange(1, 1, 1, 6).setValues([['Atlet', 'Test / Sezóna', 'Cíl', 'Nastaveno', 'Kdo nastavil', 'Disciplína']]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
   return sh;
@@ -442,32 +442,33 @@ function goals_(label) {
   if (!sh || sh.getLastRow() < 2) return out;
   sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().forEach(function (r) {
     var v = Number(String(r[2]).replace(',', '.'));
-    if (String(r[0]).trim() === String(label).trim() && String(r[1]).trim() && r[2] !== '' && isFinite(v)) { out[String(r[1]).trim()] = v; if (/trenér/i.test(String(r[4]))) out['\u0001' + String(r[1]).trim()] = 1; }
+    if (String(r[0]).trim() === String(label).trim() && String(r[1]).trim() && !/^Sezóna:/i.test(String(r[1]).trim()) && r[2] !== '' && isFinite(v)) { out[String(r[1]).trim()] = v; if (/trenér/i.test(String(r[4]))) out['\u0001' + String(r[1]).trim()] = 1; }
   });
   return out;
 }
-/* hlavní cíle sezóny (volný text): v listu „Cíle“ řádky s testem „Hlavní cíl – hala“ / „Hlavní cíl – venku“ */
-var MAIN_ = { hala: 'Hlavní cíl – hala', venku: 'Hlavní cíl – venku' };
-function mains_(label) {
-  var sh = goalsSheet_(false), out = { hala: null, venku: null };
+/* cíle sezóny: libovolný počet řádků, list „Cíle“: A Atlet | B „Sezóna: hala“ / „Sezóna: venku“ | C výkon (text, např. „7,85 s“) | D Nastaveno | E Kdo nastavil | F Disciplína */
+function seasonGoals_(label) {
+  var sh = goalsSheet_(false), out = [];
   if (!sh || sh.getLastRow() < 2) return out;
-  sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().forEach(function (r) {
-    if (String(r[0]).trim() !== String(label).trim()) return;
-    Object.keys(MAIN_).forEach(function (w) { if (String(r[1]).trim() === MAIN_[w] && String(r[2]).trim()) out[w] = { text: String(r[2]).trim(), coach: /trenér/i.test(String(r[4])) }; });
+  sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().forEach(function (r) {
+    var m = String(r[1]).trim().match(/^Sezóna:\s*(hala|venku)$/i);
+    if (String(r[0]).trim() !== String(label).trim() || !m || !String(r[2]).trim()) return;
+    out.push({ season: m[1].toLowerCase(), event: String(r[5] || '').trim(), target: String(r[2]).trim(), coach: /trenér/i.test(String(r[4])) });
   });
   return out;
 }
-function apiSetMain(k, which, text) {
-  var a = must_(k), label = a.label.trim(), name = MAIN_[which];
-  if (!name) throw new Error('Neznámý cíl.');
-  text = String(text || '').trim().slice(0, 140);
+function apiSetSeason(k, list) {
+  var a = must_(k), label = a.label.trim();
+  list = (list || []).filter(function (g) { return g && String(g.target || '').trim(); }).slice(0, 20).map(function (g) {
+    return [label, 'Sezóna: ' + (g.season === 'venku' ? 'venku' : 'hala'), String(g.target).trim().slice(0, 60), new Date(), g.coach ? 'upravil trenér' : 'nastavil atlet', String(g.event || '').trim().slice(0, 40)];
+  });
   var lock = LockService.getDocumentLock(); lock.waitLock(10000);
   try {
-    var sh = goalsSheet_(true), n = sh.getLastRow(), rows = n > 1 ? sh.getRange(2, 1, n - 1, 2).getValues() : [], row = 0;
-    for (var i = 0; i < rows.length; i++) if (String(rows[i][0]).trim() === label && String(rows[i][1]).trim() === name) { row = i + 2; break; }
-    if (!row) { if (!text) return mains_(label); row = n + 1; }
-    sh.getRange(row, 1, 1, 5).setValues([[label, name, text, text ? new Date() : '', 'nastavil atlet']]);
-    return mains_(label);
+    var sh = goalsSheet_(true), n = sh.getLastRow(), rows = n > 1 ? sh.getRange(2, 1, n - 1, 2).getValues() : [], mine = [];
+    for (var i = 0; i < rows.length; i++) if (String(rows[i][0]).trim() === label && /^Sezóna:/i.test(String(rows[i][1]).trim())) mine.push(i + 2);
+    list.forEach(function (row, ix) { var r = ix < mine.length ? mine[ix] : sh.getLastRow() + 1; sh.getRange(r, 1, 1, 6).setValues([row]); });
+    for (var x = list.length; x < mine.length; x++) sh.getRange(mine[x], 1, 1, 6).setValues([['', '', '', '', '', '']]);
+    return seasonGoals_(label);
   } finally { lock.releaseLock(); }
 }
 
