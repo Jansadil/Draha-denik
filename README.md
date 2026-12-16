@@ -60,4 +60,4 @@ Stačí otevřít `trener/index.html` nebo `atlet/index.html` v prohlížeči (i
 ## Sladění trenér ↔ atlet (16. 12.)
 - **Závody u trenéra:** karta atleta → Závody (Čeká ho/ji + Výsledky v sezóně), Atleti → Přehled → Nejbližší závody. Stejný zdroj jako „Moje závody“ v deníku atleta – v Dráze napojit na evidenci závodů (v ukázce smyšlená data, funkce `racesOf`).
 - **Reakce na zprávy:** atlet reaguje ✓ / ❤️ / 👍 (list „Reakce“); trenér je vidí v Atleti → Od atletů → Reakce na tvoje zprávy a u vzkazu v úpravě dne.
-- **Hlavička obou appek:** přepínač ☀/🌙 a zvoneček. U atleta otevírá zprávy od trenéra, u trenéra Od atletů (ke schválení + nápady + nové reakce).
+- **Hlavička:** obě appky mají přepínač ☀/🌙. Atlet má navíc „Aa“ (větší písmo) a zvoneček se zprávami od trenéra; trenér má nové věci v odznaku u Atleti → Od atletů.
