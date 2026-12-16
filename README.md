@@ -50,7 +50,7 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 
 ## Zprávy od trenéra
 
-- V deníku atleta nahoře jsou nepřečtené zprávy (vzkaz ke dni, celková zpětná vazba, schválení zápisu). U každé atlet ťukne ✓ Přečteno nebo reakci 👍 💪 ❤️ ❓, případně „Označit vše jako přečtené“. Přečtené zmizí, celá historie je pod „Všechny zprávy od trenéra“.
+- V deníku atleta nahoře je karta „Od trenéra“ s posuvným seznamem všech zpráv, nejnovější nahoře (vzkaz ke dni, celková zpětná vazba, schválení zápisu). Nepřečtené jsou zvýrazněné. U každé atlet ťukne ✓ Přečteno nebo reakci 👍 💪 ❤️ ❓, případně „Označit vše jako přečtené“.
 - Reakce se ukládají do listu „Reakce“ (Kdy | Atlet | Klíč zprávy | Datum zprávy | Zpráva | Reakce, API `apiReact`), aby trenér viděl, že atlet zprávu četl. **V Dráze zobrazit reakci u zprávy v trenérské části.**
 
 ## Spuštění
