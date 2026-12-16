@@ -56,3 +56,8 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 ## Spuštění
 
 Stačí otevřít `trener/index.html` nebo `atlet/index.html` v prohlížeči (ideálně mobilní zobrazení). Bez prostředí Claude poběží s vestavěnými ukázkovými daty.
+
+## Sladění trenér ↔ atlet (16. 12.)
+- **Závody u trenéra:** karta atleta → Závody (Čeká ho/ji + Výsledky v sezóně), Atleti → Přehled → Nejbližší závody. Stejný zdroj jako „Moje závody“ v deníku atleta – v Dráze napojit na evidenci závodů (v ukázce smyšlená data, funkce `racesOf`).
+- **Reakce na zprávy:** atlet reaguje ✓ / ❤️ / 👍 (list „Reakce“); trenér je vidí v Atleti → Od atletů → Reakce na tvoje zprávy a u vzkazu v úpravě dne.
+- **Hlavička obou appek:** přepínač ☀/🌙 a zvoneček. U atleta otevírá zprávy od trenéra, u trenéra Od atletů (ke schválení + nápady + nové reakce).
