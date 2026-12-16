@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="cs"><head><base target="_top"><meta charset="utf-8">
+<meta name="theme-color" content="#e7e4df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#e7e4df;--panel:#fff;--ink:#141210;--mute:#6b655e;--line:#d6d1ca;--acc:#c8371e;--accs:#f7e3de;--ok:#2f7a3d;--okbg:#e3f1e5;--half:#8a5d00;--halfbg:#fbf0d4;--no:#b3261e;--nobg:#fbe1de;--exc:#3f5591;--excbg:#e4e8f4;--off:#f1efeb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171513;--panel:#211e1b;--ink:#eeeae4;--mute:#a49d94;--line:#3a352f;--accs:#3a1f19;--ok:#7fcf8c;--okbg:#1e2f21;--half:#e6b850;--halfbg:#33290f;--no:#f08a80;--nobg:#3a1c19;--exc:#9fb0e6;--excbg:#1f2436;--off:#1b1916}}
+:root[data-theme=dark]{--bg:#171513;--panel:#211e1b;--ink:#eeeae4;--mute:#a49d94;--line:#3a352f;--accs:#3a1f19;--ok:#7fcf8c;--okbg:#1e2f21;--half:#e6b850;--halfbg:#33290f;--no:#f08a80;--nobg:#3a1c19;--exc:#9fb0e6;--excbg:#1f2436;--off:#1b1916}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Schibsted Grotesk",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font-size:26px;margin:0;font-weight:800;letter-spacing:-.03em;line-height:1}
+.who{color:var(--mute);font-size:14px;text-align:right}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.fb{border-left:5px solid var(--acc);white-space:pre-wrap;font-size:14px}
+.fb b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-bottom:2px}
+.alert{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#ffd84a;color:#141210;border-radius:14px;padding:11px 14px;margin-bottom:10px;font-size:14px}
+.alert b{display:block;font-size:16px}
+.alert button{background:#141210;color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;flex:none}
+.nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:4px 0 10px}
+.nav button{height:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel);font-size:20px;padding:0}
+.nav div{text-align:center;font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.d{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:6px 0 5px;line-height:1.1;text-align:center}
+.d b{display:block;font-size:14px}.d span{font-size:12px;color:var(--mute)}
+.d i{display:block;width:6px;height:6px;border-radius:3px;margin:4px auto 0;background:transparent}
+.d.f i{background:var(--ok)}.d.m i{background:#e0a800}.d.p i{background:var(--line)}
+.d.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.d.on span{color:var(--bg)}
+.d.t{border:2px solid var(--acc)}
+.d.none{opacity:.45}
+.dh{display:flex;align-items:center;gap:8px;margin:0 0 6px}.dh h2{margin:0;font-size:21px;letter-spacing:-.02em}
+.tg{font-size:11px;font-weight:700;background:var(--acc);color:#fff;border-radius:6px;padding:1px 6px}
+.foc{font-weight:800;font-size:16px}
+.plan{white-space:pre-wrap;margin-top:4px}
+.mute{color:var(--mute)}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:14px 0 6px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chip{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px;padding:0 6px}
+.chip.on.k0,.chip.on.k1{background:var(--okbg);color:var(--ok);border:2px solid var(--ok)}
+.chip.on.k2{background:var(--halfbg);color:var(--half);border:2px solid var(--half)}
+.chip.on.k3{background:var(--nobg);color:var(--no);border:2px solid var(--no)}
+.chip.on.k4{background:var(--off);color:var(--mute);border:2px solid var(--mute)}
+.chip.on.k5{background:var(--ink);color:var(--bg);border:2px solid var(--ink)}
+.quick{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.quick button{min-height:40px;min-width:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.quick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.quick input{width:84px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--panel)}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.scale button{min-height:40px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.scale button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:800}
+.sc-l{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:var(--panel);resize:vertical}
+.saved{font-size:13px;color:var(--mute);text-align:right;min-height:18px;margin-top:6px}
+.saved.ok{color:var(--ok)}.saved.err{color:var(--no)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}.big div{background:var(--off);border-radius:10px;padding:10px}.big b{display:block;font-size:24px;line-height:1.1}.big span{font-size:13px;color:var(--mute)}
+.foot{color:var(--mute);font-size:13px}
+.todo{background:#ffd84a;color:#141210;border-radius:14px;padding:12px 14px 6px;margin-bottom:10px}
+.todoh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}.todoh b{font-size:17px}.todoh span{font-size:13px}
+.trow{display:grid;grid-template-columns:78px minmax(0,1fr) 14px;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid rgba(0,0,0,.15);background:transparent;padding:9px 0;color:#141210}
+.trow b{font-size:14px}.trow b i{font-style:normal;font-size:10px;background:#141210;color:#ffd84a;border-radius:5px;padding:0 4px;vertical-align:1px}
+.trow span{display:flex;flex-wrap:wrap;gap:4px}.trow em{font-style:normal;font-size:12px;font-weight:700;background:rgba(255,255,255,.65);border-radius:6px;padding:2px 7px}.trow u{text-decoration:none;font-weight:700}
+.allok{background:var(--okbg);color:var(--ok);border-radius:14px;padding:11px 14px;margin-bottom:10px;font-weight:700}
+.need{font-size:10px;background:#ffd84a;color:#141210;border-radius:5px;padding:1px 6px;margin-left:6px;letter-spacing:0;vertical-align:1px}
+.big{grid-template-columns:1fr 1fr}
+.rec{display:grid;gap:0;padding:4px 14px}.rec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:9px 0;border-top:1px solid var(--line)}.rec div:first-child{border-top:0}.rec b{font-size:14px}.rec span{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.rec small{grid-column:1/-1;color:var(--mute);font-size:12px}
+.tabs{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 0 12px}.tabs button{border:0;background:transparent;border-radius:9px;min-height:38px;font-weight:700;font-size:14px;color:var(--mute)}.tabs button.on{background:var(--acc);color:#fff}
+.morn{padding:10px 12px}.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.mh b{font-size:15px}
+.mrow{display:grid;gap:4px;padding:6px 0;border-radius:10px;transition:background .3s}.mrow>span{font-size:12px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:6px}.mrow>span small{font-weight:500;margin-left:auto}
+.sc10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.sc10 button{min-height:34px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:13px}.sc10 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:800}
+.slp{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) minmax(0,1.5fr);gap:3px}.slp button{min-height:34px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:12.5px}.slp button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:800}.slp input{min-height:34px;border:1px solid var(--line);border-radius:8px;padding:0 3px;font-size:16px;background:var(--panel);text-align:center;width:100%}
+.flash{animation:fl 1.6s ease}@keyframes fl{0%,60%{background:#ffd84a;box-shadow:0 0 0 6px #ffd84a}100%{background:transparent;box-shadow:none}}
+.lab.flash{border-radius:6px}
+.look .per{grid-template-columns:repeat(3,minmax(0,1fr))}.per{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}.per button{min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:700}.per button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cmpg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp{background:var(--off);border-radius:10px;padding:9px 10px}.cmp span{display:block;font-size:12px;color:var(--mute)}.cmp b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}.cmp small{font-size:11.5px;color:var(--mute)}.cmp small.up{color:var(--ok);font-weight:700}.cmp small.dn{color:var(--no);font-weight:700}
+.bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:120px;padding-bottom:18px}.bar{position:relative;height:100%}.bar i{position:absolute;bottom:0;left:15%;right:15%;background:var(--ok);border-radius:4px 4px 0 0}.bar i.now{background:var(--acc)}.bar u{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.55}.bar small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--mute)}
+.lg1,.lg2{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ok);vertical-align:-1px}.lg2{background:none;border-top:2px dashed var(--ink);height:0;width:12px;vertical-align:3px}
+.wt{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center}.wt th{font-weight:500;color:var(--mute);font-size:10.5px;padding:2px 0}.wt td{padding:6px 0;font-variant-numeric:tabular-nums}.wt td:first-child{text-align:left;color:var(--mute);font-weight:700}.wt td.g{color:var(--ok)}.wt td.o{color:var(--half);font-weight:700}.wt td.r{color:var(--no);font-weight:700}
+.tst .th{display:flex;justify-content:space-between;gap:10px}.tst .th b{font-size:16px;display:block}.tst .th small{display:block;color:var(--mute);font-size:12px}.tst .pb{text-align:right;font-weight:800;font-size:20px;white-space:nowrap}.tst .pb small{display:block;font-size:11px;color:var(--ok);font-weight:700}
+.crv{width:100%;height:auto;margin:8px 0 2px;overflow:visible}.crv polyline{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}.crv circle{fill:var(--acc)}.crv text{font-size:10px;text-anchor:middle;fill:var(--ink);font-weight:700}.crv text.d{fill:var(--mute);font-weight:400}.crv .ga{stroke:var(--mute);stroke-dasharray:4 4;stroke-width:1.5}
+.tinfo{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}.tinfo .up{color:var(--ok);font-weight:700}.tinfo .dn{color:var(--no);font-weight:700}
+.goal{margin-top:10px;background:var(--off);border-radius:10px;padding:9px 10px}.goal .gh{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.goal .gh b{font-size:13px}.goal.ok{background:var(--okbg)}.goal.ok .gh b{color:var(--ok)}
+.gbar{height:8px;border-radius:4px;background:var(--line);margin:6px 0 2px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--acc);border-radius:4px}.goal.ok .gbar i{background:var(--ok)}
+.glink{border:0;background:none;color:var(--mute);font-size:12px;padding:2px 0;text-decoration:underline}
+.gset{margin-top:10px;width:100%;min-height:40px;border:1px dashed var(--line);background:transparent;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute)}
+.goal.ed>span{font-size:12px;font-weight:700;color:var(--mute)}.ga2{display:flex;gap:6px;align-items:center;margin-top:4px}.ga2 input,.ga2 select{flex:1;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--panel)}.gbtn{min-height:40px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 14px;font-size:14px;z-index:9}
+.gear{border:1px solid var(--line);background:var(--panel);border-radius:18px;width:36px;height:36px;font-size:17px;padding:0;margin-left:8px;flex:none}.top{align-items:center}.who{margin-left:auto}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:34px;height:34px;border-radius:17px;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line)}.sw button.on{box-shadow:0 0 0 2px var(--ink)}
+.tip{margin-top:8px;font-size:13.5px}.tip summary{cursor:pointer;color:var(--acc);font-weight:700;list-style:none}.tip summary::-webkit-details-marker{display:none}.tip p{margin:4px 0 0;color:var(--ink);background:var(--off);border-radius:8px;padding:8px 10px}
+.ring{width:56px;height:56px;flex:none}.ring .rb{fill:none;stroke:var(--line);stroke-width:7}.ring .rf{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .6s}.ring.ok .rf{stroke:var(--ok)}.ring .rt{font-size:14px;font-weight:800;text-anchor:middle;fill:var(--ink)}.ring .rs{font-size:9px;text-anchor:middle;fill:var(--mute)}
+.goal{display:flex;gap:10px;align-items:center}.goal>div{display:grid}.goal>div b{font-size:14px}.goal>div span{font-size:13px;color:var(--mute)}.goal.ok>div span{color:var(--ok);font-weight:700}.goal .glink{justify-self:start}
+.rrow{display:flex;gap:12px;overflow-x:auto}.rrow>div{display:grid;justify-items:center;gap:2px;min-width:64px}.rrow small{font-size:11px;color:var(--mute);text-align:center;max-width:76px}
+.addt{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;margin-bottom:10px}
+.addf select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--panel);margin-bottom:2px}.addf input[type=date]{flex:1.2}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.conf i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cf 2.2s ease-in forwards}@keyframes cf{to{transform:translateY(105vh) rotate(540deg)}}
+.top{margin-bottom:8px}.top h1{font-size:19px}.who{font-size:13px}.gear{width:30px;height:30px;font-size:14px}
+.tabs{margin-bottom:10px}.tabs button{min-height:32px;font-size:13px}
+.fb2{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:7px 10px;margin-bottom:8px;font-size:13px}
+.fb2 summary{list-style:none;cursor:pointer;display:flex;gap:6px;align-items:baseline;overflow:hidden}.fb2 summary::-webkit-details-marker{display:none}
+.fb2 summary b{color:var(--acc);font-size:11px;text-transform:uppercase;letter-spacing:.04em;flex:none}.fb2 summary span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}.fb2[open] summary span{display:none}
+.fb2>div{white-space:pre-wrap;margin-top:4px}
+.todo2{background:#ffd84a;color:#141210;border-radius:10px;padding:6px 8px;margin-bottom:8px;display:flex;align-items:center;gap:8px}.todo2>b{font-size:12.5px;flex:none;white-space:nowrap}
+.tchips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.tchips::-webkit-scrollbar{display:none}
+.tchips button{flex:none;border:0;background:rgba(255,255,255,.7);border-radius:8px;padding:3px 8px;text-align:left;line-height:1.15;color:#141210}.tchips b{display:block;font-size:12px}.tchips span{font-size:11px}
+.allok{padding:6px 10px;font-size:13px;border-radius:10px;margin-bottom:8px}
+.nav{margin:2px 0 8px}.nav button{height:36px}
+.err{background:var(--nobg);color:var(--no);border-radius:12px;padding:14px}
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
+input,select,textarea,option{color:var(--ink);background-color:var(--panel)}input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+.ga2 b{color:var(--ink)}
+.tabs{grid-template-columns:1fr 1.15fr 1fr 1.1fr 1fr}.tabs button{font-size:12.5px;padding:0 2px}
+.gw{display:grid;grid-template-columns:76px repeat(7,minmax(0,1fr));gap:3px;align-items:center;font-size:12px}.gw>b{font-size:11px;color:var(--mute);text-align:center;font-weight:700}.gw>span{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc{height:30px;border-radius:7px;border:1px solid var(--line);background:var(--panel);padding:0;font-size:11px;font-weight:700;color:var(--mute)}.gc.k0,.gc.k1{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.gc.k2{background:var(--halfbg);color:var(--half);border-color:var(--half)}.gc.k3{background:var(--nobg);color:var(--no);border-color:var(--no)}.gc.k4{background:var(--off)}.gc.k5{background:var(--ink);color:var(--bg)}.gc.on{outline:2px solid var(--acc);outline-offset:1px}.gc.me{border-style:dashed}
+.gsum{font-size:12px;color:var(--mute)}.gdet .row{border-top:1px solid var(--line);padding:9px 0}.gdet .row:first-of-type{border-top:0}.gdet .row b{display:flex;justify-content:space-between;gap:8px}.gdet .row b small{font-weight:600;color:var(--mute)}
+.fbt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}.fbt button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px}.fbt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fbi{border-top:1px solid var(--line);padding:9px 0}.fbi:first-of-type{border-top:0}.fbi small{color:var(--mute);font-size:12px}.fbi p{margin:2px 0 0;white-space:pre-wrap}.fbi .rp{margin-top:6px;background:var(--accs);border-radius:8px;padding:7px 9px;font-size:14px}.fbi .rp b{color:var(--acc);font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.prop{border:1px dashed var(--line)}.volb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.volok{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--off,var(--panel));color:var(--ink);font:inherit;font-weight:700;font-size:16px}.voldone{flex:1;padding:14px;border-radius:14px;background:var(--okbg);color:var(--ok);font-weight:700;text-align:center}.lk2{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;font-size:14px;padding:4px 0;text-decoration:underline}.pains{display:flex;flex-wrap:wrap;gap:6px}.pains button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14px}.pains button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pains button.on.bad{background:var(--nobg);color:var(--no);border-color:var(--no)}.coachm{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accs);border-left:3px solid var(--acc);font-size:15px}.coachm b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-bottom:2px}.abbr{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.nw{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:6px}.nwi{margin:6px 0}.veil{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--accs);color:var(--ink);font-size:14px}.prop2{margin:10px 0 4px;padding:12px;border:1.5px solid var(--acc);border-radius:16px}.prop2 .lab:first-child{margin-top:0}.look .per{display:grid;grid-template-columns:1fr 1fr}.look .per button{width:100%}.chgb{margin:10px 0 2px;padding:12px;border-radius:14px;background:var(--halfbg,var(--accs))}.chgb input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.chip.kown{grid-column:1/-1}.chip.kown small{display:block;font-weight:500;font-size:12px;opacity:.7;margin-top:2px}.prop .lab:first-child{margin-top:0}
+.pbtn{width:100%;min-height:46px;border:1px dashed var(--acc);background:none;color:var(--acc);font-weight:700;border-radius:12px;font-size:15px;margin-bottom:10px}
+.ptypes{display:flex;gap:6px;flex-wrap:wrap}.ptypes button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:10px;font-weight:700;font-size:13px}.ptypes button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pi{border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--off);font-size:14px}.pi b{display:block}.pi small{color:var(--mute)}
+.pst{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.pst.w{background:#ffd84a;color:#141210}.pst.ok{background:var(--okbg);color:var(--ok)}.pst.no{background:var(--nobg);color:var(--no)}
+.prep{margin-top:6px;font-size:13px;border-left:3px solid var(--acc);padding-left:8px}
+</style></head>
+<body><div class="wrap" id="app"><p class="foot">Načítám deník…</p></div>
+<script>
+var KEY=<?!= JSON.stringify(key).replace(/</g,'\\u003c') ?>;
+var BOOT=<?!= JSON.stringify(boot).replace(/</g,'\\u003c') ?>;
+var LAB={'SPLNĚNO':'Splněno','SAMA SPLNĚNO':'Sám/sama splněno','SPLNĚNO ČÁSTEČNĚ':'Částečně','NESPLNĚNO':'Nesplněno','VOLNO':'Volno','ZÁVOD':'Závod'};
+var DN=['Po','Út','St','Čt','Pá','So','Ne'],DNL=['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'];
+var I=null,W=null,mon=null,sel=null,saving={},TAB='den',focusNext='',ST=null,STd=28,TS=null,GR={},gmon=null,gsel=null,FB=null,fbType='Nápad',PROP=false,PTYPE='Vlastní trénink',PMIN='',PRPE='';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function fromIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function add(s,n){var d=fromIso(s);d.setDate(d.getDate()+n);return iso(d)}
+function wd(s){return (fromIso(s).getDay()+6)%7}
+function monday(s){return add(s,-wd(s))}
+function dm(s){var d=fromIso(s);return d.getDate()+'. '+(d.getMonth()+1)+'.'}
+function run(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,ko){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ko(e&&e.message?e.message:String(e))});r[fn].apply(r,a)})}
+function fail(m){document.getElementById('app').innerHTML='<div class="err"><b>Deník se nenačetl</b><br>'+esc(m)+'</div>'}
+function day(s){return W&&W.days.filter(function(x){return x.iso===s})[0]}
+
+/* data přijdou rovnou se stránkou (BOOT); týdny se přepínají bez čekání na server */
+function start(){applyLook();if(BOOT&&BOOT.rows){I=BOOT;BOOT=null;go(I.today);prefetch()}else run('apiInit',KEY).then(function(i){I=i;go(i.today);prefetch()}).catch(fail)}
+function weekOf(m){var e=add(m,6);return {mon:m,days:(I.rows||[]).filter(function(x){return x.iso>=m&&x.iso<=e})}}
+function go(s,f){focusNext=f||'';mon=monday(s);sel=s;
+  if(I.rows){W=weekOf(mon);pick();draw();return}
+  run('apiWeek',KEY,mon).then(function(w){W=w;pick();draw()}).catch(fail)}
+function pick(){if(!day(sel)&&W.days.length){var past=W.days.filter(function(x){return x.iso<=I.today});sel=(past.length?past[past.length-1]:W.days[0]).iso}}
+/* přehled a testy se načtou potichu na pozadí, ať je záložka hned připravená */
+function prefetch(){setTimeout(function(){
+  if(!ST)run('apiStats',KEY,STd).then(function(r){if(!ST){ST=r;if(TAB==='prehled')draw()}}).catch(function(){});
+  if(!TS)run('apiTests',KEY).then(function(r){if(!TS){TS=r;if(TAB==='testy')draw()}}).catch(function(){});
+},400)}
+
+
+var TIPS=[
+ [/přem(ko|íst)|trap ?bar|výskok/i,'Přemístění a výskoky učí zapnout celé tělo naráz a rychle. Přesně to potřebuješ při startu a odrazu. Rychlost pohybu je důležitější než váha.'],
+ [/plyo|drop jump|pogo|skokové řady|odraz/i,'Plyometrie učí šlachy fungovat jako pružina: krátký kontakt se zemí, rychlý odraz. Méně opakování, ale každé naplno.'],
+ [/\bRV\b|rychlostní vytrv|150 ?m|200 ?m|300 ?m|400/i,'Rychlostní vytrvalost: tělo se učí držet rychlost, i když už tuhne. Pauzy dodržuj, ať je každý úsek kvalitní.'],
+ [/letmo|top speed|sprint|starty/i,'Maximální rychlost se trénuje jen odpočatá. Proto jsou úseky krátké a pauzy dlouhé. Unavený sprint učí pomalý pohyb.'],
+ [/překáž/i,'U překážek rozhoduje rytmus mezi nimi, ne skok přes ně. Útoč švihovou nohou a drž boky vysoko.'],
+ [/dřep|hip thrust|bulhar|posil|poska|síla/i,'Silnější nohy a zadek znamenají víc síly do země při každém kroku. Technika je vždycky přednější než váha.'],
+ [/nordic|zadní stehn/i,'Nordic chrání zadní stehna před natažením. Je to nejlepší pojistka pro sprintery.'],
+ [/core|dead bug|plank|břich/i,'Pevný střed těla přenáší sílu z nohou do pohybu. Bez něj se energie ztrácí.'],
+ [/mobilit|90\/90|protaž/i,'Mobilita kyčlí a kotníků dá delší a volnější krok a méně bolavých míst.'],
+ [/výšk|flop|nůžky/i,'Ve výšce rozhoduje rozběh. Poslední kroky rychle a v oblouku, odraz daleko od laťky.'],
+ [/dálk|kročák|trojskok/i,'V dálce dělá vzdálenost rozběhová rychlost. Odraz je aktivní, tlak dolů a dozadu, ne skok nahoru.'],
+ [/volno/i,'Volno je taky trénink: tělo sílí, když odpočívá. Spánek 8–9 h udělá víc než trénink navíc.']];
+var ABBR=[[/\bRV\b/,'RV = rychlostní vytrvalost (delší úseky rychle)'],[/\bABC\b/,'ABC = běžecká abeceda (skipink, zakopávání…)'],[/\btempo|tempov/i,'tempo = svižně, ale ne naplno (asi 70–80 %)'],[/letmo/i,'letmo = úsek s rozběhem, měří se až v plné rychlosti'],[/\bOV\b/,'OV = obecná vytrvalost (klidný běh)'],[/\bp\.\s*\d/,'p. 3′ = pauza 3 minuty mezi úseky'],[/\d\s*x\s*\(/,'2x(4x300 m) = 2 série po 4 úsecích'],[/plyo/i,'plyo = plyometrie, odrazová cvičení'],[/core/i,'core = zpevnění středu těla'],[/fartlek/i,'fartlek = souvislý běh se střídáním rychlosti'],[/stupňovan/i,'stupňované = od pomalého po rychlé, ne naplno'],[/RPE/i,'RPE = jak náročné to má být (1–10)']];
+function abbrFor(x){var t=(x.focus||'')+' '+(x.plan||'');return ABBR.filter(function(a){return a[0].test(t)}).map(function(a){return a[1]})}
+function tipFor(x){var txt=(x.focus||'')+' '+(x.plan||'');for(var i=0;i<TIPS.length;i++)if(TIPS[i][0].test(txt))return TIPS[i][1];return ''}
+function tabs(){return '<div class="tabs">'+[['den','Deník'],['prehled','Přehled'],['testy','Testy'],['skupina','Ostatní'],['napady','Nápady']].filter(function(t){return t[0]!=='skupina'||I.showGroup!==false}).map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
+function head(){return '<div class="top"><h1>Deník</h1><div class="who"><b>'+esc(I.name)+'</b> · '+dm(I.today)+'</div><button class="gear" data-a="look" aria-label="Nastavení">⋯</button></div>'+(LOOK?lookBox():'')+tabs()}
+var LOOK=false,ACCS=['#c8371e','#2f6fd6','#1f9d6b','#8a4fd8','#e0761b','#d6336c','#141210'];
+function pref(k,v){try{if(v===undefined)return localStorage.getItem('dk.'+k);localStorage.setItem('dk.'+k,v)}catch(e){return null}}
+function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
+function curTheme(){var t=pref('theme');return t==='light'||t==='dark'?t:(sysDark()?'dark':'light')}
+function applyLook(){var th=pref('theme');if(th!=='light'&&th!=='dark')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);document.documentElement.style.removeProperty('--acc');document.body&&(document.body.style.zoom=pref('big')==='1'?'1.15':'')}
+function lookBox(){var th=curTheme();return '<div class="card look"><div class="lab" style="margin-top:0">Vzhled</div><div class="per">'+[['light','Světlý'],['dark','Tmavý']].map(function(x){return '<button class="'+(th===x[0]?'on':'')+'" data-theme="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="lab">Písmo</div><div class="per">'+[['0','Normální'],['1','Větší']].map(function(x){return '<button class="'+((pref('big')||'0')===x[0]?'on':'')+'" data-big="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><p class="foot" style="margin:8px 0 0">Tip: v prohlížeči dej „Přidat na plochu“ a deník se ti bude otevírat jako aplikace.</p></div>'}
+document.addEventListener('DOMContentLoaded',applyLook);applyLook();
+function draw(){
+  if(TAB==='skupina'&&I.showGroup===false)TAB='den';
+  if(TAB==='prehled')return drawStats();
+  if(TAB==='testy')return drawTests();
+  if(TAB==='skupina')return drawGroup();
+  if(TAB==='napady')return drawFb();
+  var h=head();
+  var NEWS=[],from14=add(I.today,-14);
+  (I.rows||[]).forEach(function(r){if(r.coach&&r.iso>=from14)NEWS.push({k:'c'+r.iso,iso:r.iso,t:r.coach})});
+  (I.proposals||[]).forEach(function(p){if(p.state&&p.state!=='ČEKÁ'&&p.iso>=from14)NEWS.push({k:'p'+p.iso+p.state,iso:p.iso,t:(p.state==='VRÁCENO'?'Vrátil tvůj zápis':p.state==='UPRAVENO'?'Upravil a schválil tvůj zápis':'Schválil tvůj zápis')+' „'+p.text+'“'+(p.reply?' · '+p.reply:'')})});
+  NEWS.sort(function(a,b){return a.iso<b.iso?1:-1});var seen=pref('seen')||'',fresh=NEWS.filter(function(n){return n.k>seen.slice(0,0)&&(n.iso+n.k)>seen});
+  if(I.feedback||NEWS.length)h+='<details class="fb2"'+(fresh.length?' open':'')+'><summary><b>Od trenéra</b>'+(fresh.length?'<i class="nw">'+fresh.length+' nové</i>':'')+' <span>'+esc(NEWS.length?NEWS[0].t:I.feedback.split('\n')[0])+'</span></summary><div>'+NEWS.map(function(n){return '<p class="nwi"><button class="lk2" data-go="'+n.iso+'">'+DN[wd(n.iso)]+' '+dm(n.iso)+'</button> '+esc(n.t)+'</p>'}).join('')+(I.feedback?'<p class="nwi">'+esc(I.feedback)+'</p>':'')+(fresh.length?'<button class="lk2" data-a="seen" data-k="'+esc(fresh[0].iso+fresh[0].k)+'">Přečteno</button>':'')+'</div></details>';
+  var todo=I.todo||[];
+  if(todo.length){var n=todo.reduce(function(a,t){return a+t.miss.length},0);
+    h+='<div class="todo2"><b>Chybí doplnit · '+n+'</b><div class="tchips">'+todo.map(function(t){return '<button data-go="'+t.iso+'" data-f="'+t.miss[0]+'"><b>'+(t.iso===I.today?'dnes':DN[wd(t.iso)]+' '+dm(t.iso))+'</b><span>'+esc(t.miss.join(', '))+'</span></button>'}).join('')+'</div></div>'}
+  else h+='<div class="allok">✓ Vše vyplněno'+(I.stats.streak>2?' · '+I.stats.streak+' dní v řadě':'')+'</div>';
+  h+='<div class="nav"><button data-w="-7" aria-label="Předchozí týden">‹</button><div>'+dm(mon)+' – '+dm(add(mon,6))+'</div><button data-w="7" aria-label="Další týden">›</button></div>';
+  h+='<div class="strip">';
+  for(var i=0;i<7;i++){var s=add(mon,i),x=day(s),c='d';
+    if(!x)c+=' none';else if(x.act)c+=' f';else if(s<I.today&&!/^volno$/i.test(x.plan.trim()))c+=' m';else c+=' p';
+    if(s===sel)c+=' on';if(s===I.today)c+=' t';
+    h+='<button class="'+c+'" data-d="'+s+'"><b>'+DN[i]+'</b><span>'+fromIso(s).getDate()+'.</span><i></i></button>'}
+  h+='</div>';
+  var x=day(sel),TM=((I.todo||[]).filter(function(t){return t.iso===sel})[0]||{miss:[]}).miss,ch=function(m){return TM.indexOf(m)>=0?' <span class="need">chybí</span>':''};
+  if(!x){h+='<div class="card mute">Pro tenhle týden v deníku nic není.</div>'}
+  else{
+    if(sel<=I.today)h+='<div class="card morn"><div class="mh"><b>Ráno</b><span class="foot">'+(sel===I.today?'do 9:00':DN[wd(sel)]+' '+dm(sel))+'</span></div>'+
+      '<div class="mrow" id="f-ráno"><span>Ranní stav'+ch('ráno')+'<small>1 super · 10 špatně</small></span><div class="sc10">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button class="'+(x.morning===n?'on':'')+'" data-mo="'+n+'">'+n+'</button>'}).join('')+'</div></div>'+
+      '<div class="mrow" id="f-spánek"><span>Spánek'+ch('spánek')+'<small>hodiny</small></span><div class="slp">'+[6,6.5,7,7.5,8,8.5,9,9.5].map(function(n){return '<button class="'+(x.sleep===n?'on':'')+'" data-sl="'+n+'">'+String(n).replace('.',',')+'</button>'}).join('')+'<input type="number" inputmode="decimal" step="0.5" min="0" max="16" id="sleep" value="'+([6,6.5,7,7.5,8,8.5,9,9.5].indexOf(x.sleep)>=0?'':esc(x.sleep))+'" placeholder="jiné"></div></div></div>';
+    h+='<div class="card"><div class="dh"><h2>'+DNL[wd(sel)]+' '+dm(sel)+'</h2>'+(sel===I.today?'<span class="tg">dnes</span>':'')+'</div>';
+    if(x.hidden)h+='<div class="mute">Trénink zatím trenér neuvolnil.</div>';
+    else if(x.veil==='nic'||x.veil==='zamereni'&&!x.focus)h+='<div class="veil">🔒 Trénink ti trenér ukáže až na tréninku.</div>';
+    else if(!x.focus&&!x.plan)h+='<div class="mute">Trénink není zapsaný.</div>';
+    else h+=(x.focus?'<div class="foc">'+esc(x.focus)+'</div>':'')+(x.plan?'<div class="plan">'+esc(x.plan)+'</div>':'')+(x.veil==='zamereni'?'<div class="veil">🔒 Celý trénink ti trenér ukáže na tréninku.</div>':'');
+    var tp=!x.hidden&&tipFor(x),ab=!x.hidden?abbrFor(x):[];if(tp||ab.length)h+='<details class="tip"><summary>💡 '+(tp?'Proč to děláme':'Co znamenají zkratky')+'</summary>'+(tp?'<p>'+esc(tp)+'</p>':'')+(ab.length?'<ul class="abbr">'+ab.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'')+'</details>';
+    if(x.coach)h+='<div class="coachm"><b>Trenér k tomuto dni</b>'+esc(x.coach)+'</div>';
+    if(sel<=I.today){
+      var ownPend=(I.proposals||[]).some(function(p){return p.iso===sel&&p.type==='Vlastní trénink'&&p.state==='ČEKÁ'}),ownOn=PROP||(!x.act&&ownPend);
+      var isVol=/^\s*(volno|vánoční)/i.test(x.plan||'')&&!x.focus&&!PROP&&!VOLX[sel];
+      if(isVol&&(!x.act||x.act==='VOLNO')){h+='<div class="lab" id="f-trénink">Jak to proběhlo'+(x.act?'':ch('trénink'))+'</div>'+(x.act?'<div class="volb"><div class="voldone">✓ Volno</div><button class="lk2" data-a="voltr">Přece jsem trénoval(a)</button></div>':'<div class="volb"><button class="volok" data-a="volok">✓ Měl(a) jsem volno</button><button class="lk2" data-a="voltr">Trénoval(a) jsem</button></div>')}
+      else{
+      h+='<div class="lab" id="f-trénink">Jak to proběhlo'+ch('trénink')+'</div><div class="chips">'+I.acts.map(function(a,k){return '<button class="chip k'+k+(x.act===a&&!ownOn?' on':'')+'" data-act="'+esc(a)+'">'+esc(LAB[a]||a)+'</button>'}).join('')+'<button class="chip kown'+(ownOn?' on':'')+'" data-a="'+(PROP?'pclose':'popen')+'">Šel/šla jsem svoje<small>'+(ownPend?'posláno trenérovi, čeká na schválení':'napíšeš, co jsi dělal(a) místo plánu')+'</small></button></div>';
+      if(x.act==='SPLNĚNO ČÁSTEČNĚ'&&!ownOn){var cg=chgSplit(x.note);h+='<div class="chgb"><div class="lab" style="margin-top:0">Co jsi změnil(a) nebo vynechal(a)</div><input type="text" id="chg" value="'+esc(cg[0])+'" placeholder="např. místo 6×200 m jen 4×200 m, bolelo lýtko"></div>'}
+      if(PROP&&sel>=add(I.today,-30))h+=propForm();
+      if(x.act&&x.act!=='VOLNO'&&x.act!=='NESPLNĚNO'||x.min!==''||x.rpe!==''){
+        h+='<div class="lab" id="f-minuty">Délka tréninku (minuty)'+ch('minuty')+'</div><div class="quick">'+[30,45,60,75,90,120].map(function(m){return '<button class="'+(x.min===m?'on':'')+'" data-min="'+m+'">'+m+'</button>'}).join('')+'<input type="number" inputmode="numeric" min="0" max="600" id="min" value="'+([30,45,60,75,90,120].indexOf(x.min)>=0?'':esc(x.min))+'" placeholder="jiná"></div>';
+        var pn=NP(x.note).pain;h+='<div class="lab">Bolí tě něco?</div><div class="pains"><button class="'+(pn.length?'':'on')+'" data-pain="ne">Nic</button>'+PAINS.map(function(p){return '<button class="'+(pn.indexOf(p)>=0?'on bad':'')+'" data-pain="'+p+'">'+p+'</button>'}).join('')+'</div>';
+        h+='<div class="lab" id="f-náročnost">Náročnost'+ch('náročnost')+'</div><div class="scale">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button class="'+(x.rpe===n?'on':'')+'" data-rpe="'+n+'">'+n+'</button>'}).join('')+'</div><div class="sc-l"><span>lehké</span><span>na maximum</span></div>';
+      }
+      }
+      h+='<div class="lab">Poznámka (časy, jak to šlo, co bolí)</div><textarea id="note" placeholder="např. 31 s, 30 s · lýtko trochu tahalo">'+esc(chgSplit(x.note)[1])+'</textarea>';
+      h+='<div class="saved" id="sv"></div></div>';
+
+    }else h+='<p class="foot" style="margin:12px 0 0">Vyplníš po tréninku.</p></div>';
+    if(sel<=I.today&&sel>=add(I.today,-30))h+=propCard();
+  }
+  h+='<p class="foot">Tip: v prohlížeči dej „Přidat na plochu“ a deník se ti bude otevírat jako aplikace. Odkaz je jen tvůj, nikomu ho neposílej.</p>';
+  document.getElementById('app').innerHTML=h;
+  if(focusNext){var el=document.getElementById('f-'+focusNext);focusNext='';if(el){var box=el.closest('.mrow')||el;box.scrollIntoView({behavior:'smooth',block:'center'});box.classList.add('flash');setTimeout(function(){box.classList.remove('flash')},1600)}}
+}
+function refreshTodo(s,r){var D=['SPLNĚNO','SAMA SPLNĚNO','SPLNĚNO ČÁSTEČNĚ','ZÁVOD'],m=[],e=function(v){return v===''||v==null};
+  if(s<I.today){if(!r.act)m.push('trénink');else if(D.indexOf(r.act)>=0){if(e(r.min))m.push('minuty');if(e(r.rpe))m.push('náročnost')}}
+  if(e(r.morning))m.push('ráno');if(e(r.sleep))m.push('spánek');
+  I.todo=(I.todo||[]).filter(function(t){return t.iso!==s});if(m.length&&s>=add(I.today,-20)){I.todo.push({iso:s,miss:m});I.todo.sort(function(a,b){return a.iso<b.iso?1:-1})}}
+
+function nf(v,d){return v==null?'–':String(d?v.toFixed(d):v).replace('.',',')}
+function rn(v){return v==null?null:Math.abs(v)>=20?Math.round(v):Math.round(v*10)/10}
+function cmp(lab,me,g,r,unit,low){
+  return '<div class="cmp"><span>'+lab+'</span><b>'+nf(rn(me))+(unit||'')+'</b><small>průměr skupiny '+nf(rn(g))+(unit||'')+'</small></div>'}
+function drawStats(){
+  var h=head();
+  h+='<div class="per">'+[[7,'7 dní'],[28,'28 dní'],[90,'3 měsíce'],[0,'Sezóna']].map(function(p){return '<button class="'+(STd===p[0]?'on':'')+'" data-per="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div>';
+  if(!ST||ST.days!==STd){h+='<p class="foot">Načítám…</p>';document.getElementById('app').innerHTML=h;run('apiStats',KEY,STd).then(function(r){ST=r;if(TAB==='prehled')draw()}).catch(fail);return}
+  var m=ST.me,g=ST.group,r=ST.rank;
+  h+='<div class="card cmpg">'+cmp('Tréninky',m.ses,g.ses,r.ses)+cmp('Minuty',m.min,g.min,r.min)+cmp('Splněno',m.pct,g.pct,r.pct,' %')+cmp('Náročnost Ø',m.rpe,g.rpe,null)+cmp('Spánek Ø',m.sleep,g.sleep,r.sleep,' h')+cmp('Ranní stav Ø',m.morning,g.morning,r.morning,'',true)+cmp('Vyplněno',m.fill,g.fill,r.fill,' %')+'<div class="cmp"><span>Dní v řadě vyplněno</span><b>'+I.stats.streak+'</b><small>bez mezery do včerejška</small></div>'+'</div>';
+  h+='<p class="foot" style="margin:-4px 0 10px">Pro představu průměr skupiny ('+ST.n+' atletů), bez jmen. Ranní stav: 1 super, 10 špatně.</p>';
+  var W8=ST.weeks,mx=Math.max.apply(null,W8.map(function(w){return Math.max(w.min,w.gmin)}).concat([1]));
+  h+='<div class="lab">Minuty po týdnech</div><div class="card"><div class="bars">'+W8.map(function(w,i){return '<div class="bar"><i style="height:'+Math.round(100*w.min/mx)+'%"'+(i===W8.length-1?' class="now"':'')+'></i><u style="bottom:'+Math.round(100*w.gmin/mx)+'%"></u><small>'+fromIso(w.mon).getDate()+'.'+(fromIso(w.mon).getMonth()+1)+'.</small></div>'}).join('')+'</div><p class="foot" style="margin:8px 0 0"><span class="lg1"></span> moje minuty · <span class="lg2"></span> průměr skupiny · tréninky po týdnech: '+W8.map(function(w){return w.ses}).join(' · ')+'</p></div>';
+  h+='<div class="lab">Spánek a ranní stav po týdnech</div><div class="card"><table class="wt"><tr><th></th>'+W8.map(function(w){return '<th>'+fromIso(w.mon).getDate()+'.'+(fromIso(w.mon).getMonth()+1)+'.</th>'}).join('')+'</tr><tr><td>Spánek</td>'+W8.map(function(w){return '<td class="'+(w.sleep==null?'':w.sleep<7?'r':w.sleep<8?'o':'g')+'">'+nf(w.sleep)+'</td>'}).join('')+'</tr><tr><td>Ráno</td>'+W8.map(function(w){return '<td class="'+(w.morning==null?'':w.morning>=7?'r':w.morning>=6?'o':'g')+'">'+nf(w.morning)+'</td>'}).join('')+'</tr></table></div>';
+  document.getElementById('app').innerHTML=h;
+}
+function curve(t){var H=t.hist;if(H.length<2)return '';var W=300,Hh=90,P=22;var t0=fromIso(H[0][0]).getTime(),t1=fromIso(H[H.length-1][0]).getTime()||t0+1;
+  var vs=H.map(function(x){return x[1]}).concat(t.groupAvg!=null?[t.groupAvg]:[]),mn=Math.min.apply(null,vs),mxv=Math.max.apply(null,vs),rg=(mxv-mn)||1;
+  var X=function(d){return P+(W-2*P)*(t1===t0?0.5:(fromIso(d).getTime()-t0)/(t1-t0))},Y=function(v){var f=(v-mn)/rg;return t.low?20+f*(Hh-44):Hh-24-f*(Hh-44)};
+  var pts=H.map(function(x){return X(x[0]).toFixed(1)+','+Y(x[1]).toFixed(1)}).join(' ');
+  var g=t.groupAvg!=null?'<line x1="'+P+'" x2="'+(W-P)+'" y1="'+Y(t.groupAvg).toFixed(1)+'" y2="'+Y(t.groupAvg).toFixed(1)+'" class="ga"/>':'';
+  return '<svg viewBox="0 0 '+W+' '+Hh+'" class="crv">'+g+'<polyline points="'+pts+'"/>'+(function(){var lx=-99,ly=-99,o='';H.forEach(function(x,ix){var cx=X(x[0]),cy=Y(x[1]),lastP=ix===H.length-1;o+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.5"/>';
+  if(lastP||cx-lx>30||Math.abs(cy-ly)>14)o+='<text x="'+cx.toFixed(1)+'" y="'+(cy-8).toFixed(1)+'"'+(lastP&&H.length>1&&cx-lx<=30?' dy="-10"':'')+'>'+nf(x[1])+'</text>';
+  if(cx-lx>30){o+='<text class="d" x="'+cx.toFixed(1)+'" y="'+(Hh-2)+'">'+fromIso(x[0]).getDate()+'.'+(fromIso(x[0]).getMonth()+1)+'.'+(String(fromIso(x[0]).getFullYear())!==I.today.slice(0,4)&&fromIso(x[0]).getMonth()<7?'':String(fromIso(x[0]).getFullYear()).slice(2)==I.today.slice(2,4)||fromIso(x[0]).getMonth()>=7&&+I.today.slice(5,7)<8&&fromIso(x[0]).getFullYear()==+I.today.slice(0,4)-1?'':' '+String(fromIso(x[0]).getFullYear()).slice(2))+'</text>';lx=cx}ly=cy});return o})()+'</svg>'}
+function drawTests(){
+  var h=head();
+  if(!TS){h+='<p class="foot">Načítám testy…</p>';document.getElementById('app').innerHTML=h;run('apiTests',KEY).then(function(r){TS=r;if(TAB==='testy')draw()}).catch(fail);return}
+  var GT=TS.tests.filter(function(t){return t.goal!=null});
+  if(GT.length)h+='<div class="card rings"><div class="lab" style="margin-top:0">Moje cíle</div><div class="rrow">'+GT.map(function(t){var p=gpct(t);return '<div>'+ring(p,p+'%','',p>=100)+'<small>'+esc(t.test)+'</small></div>'}).join('')+'</div></div>';
+  h+=ADD?addForm():'<button class="addt" data-a="addt">＋ Zapsat svůj výsledek testu</button>';
+  if(!TS.tests.length)h+='<div class="card mute">Zatím nemáš zapsaný žádný test.</div>';
+  TS.tests.forEach(function(t){if(!t.hist.length){h+='<div class="card tst"><div class="th"><div><b>'+esc(t.test)+'</b><small>zatím neměřeno</small></div></div>'+goalBox(t)+'</div>';return}
+    var last=t.hist[t.hist.length-1],prev=t.hist.length>1?t.hist[t.hist.length-2]:null,u=t.u?' '+t.u:'';
+    var d=prev?(t.low?prev[1]-last[1]:last[1]-prev[1]):null,isPb=t.hist.length>1&&last[1]===t.pb;
+    h+='<div class="card tst"><div class="th"><div><b>'+esc(t.test)+'</b><small>'+(t.low?'méně je lépe':'víc je lépe')+' · '+t.hist.length+'× měřeno</small></div><div class="pb">'+nf(t.pb)+u+'<small>osobák'+(isPb?' 🎉':'')+'</small></div></div>';
+    h+=curve(t);
+    h+='<div class="tinfo">'+(d!=null?'<span class="'+(d>0?'up':d<0?'dn':'')+'">'+(d>0?'▲ ':d<0?'▼ ':'')+'oproti minule '+nf(Math.abs(Math.round(d*100)/100))+u+'</span>':'<span>první měření '+dm(last[0])+'</span>')+''+'</div>'+goalBox(t)+'</div>'});
+  var have={};TS.tests.forEach(function(t){have[t.test]=1});var av=(TS.available||[]).filter(function(a){return !have[a.test]});
+  if(av.length)h+='<div class="card"><div class="lab" style="margin-top:0">Přidat cíl k testu</div><div class="ga2"><select id="gnew">'+av.map(function(a){return '<option>'+esc(a.test)+'</option>'}).join('')+'</select><button class="gbtn" data-a="gadd">Přidat</button></div></div>';
+  h+='<p class="foot">Křivka = tvoje výsledky v čase, čárkovaně průměr skupiny. Pořadí ve skupině bez jmen ostatních.</p>';
+  document.getElementById('app').innerHTML=h;
+}
+
+
+function ring(pct,big,small,ok){var r=26,c=2*Math.PI*r,o=c*(1-Math.max(0,Math.min(100,pct))/100);return '<svg viewBox="0 0 64 64" class="ring'+(ok?' ok':'')+'"><circle cx="32" cy="32" r="'+r+'" class="rb"/><circle cx="32" cy="32" r="'+r+'" class="rf" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="'+(small?31:37)+'" class="rt">'+big+'</text>'+(small?'<text x="32" y="44" class="rs">'+small+'</text>':'')+'</svg>'}
+function gpct(t){if(t.goal==null||t.pb==null)return 0;var done=t.low?t.pb<=t.goal:t.pb>=t.goal;if(done)return 100;var a=t.first,b=t.goal;return a===b?0:Math.max(0,Math.min(100,Math.round(100*(t.low?(a-t.pb)/(a-b):(t.pb-a)/(b-a)))))}
+var ADD=false;
+var GEDIT='';
+function goalBox(t){var u=t.u?' '+t.u:'';
+  if(GEDIT===t.test)return '<div class="goal ed"><span>Můj cíl na sezónu</span><div class="ga2"><input type="text" inputmode="decimal" id="gval" value="'+(t.goal!=null?nf(t.goal):'')+'" placeholder="např. '+(t.pb!=null?nf(t.low?Math.round(t.pb*0.97*100)/100:Math.round(t.pb*1.05)):'')+'"><b>'+esc(t.u||'')+'</b><button class="gbtn" data-a="gsave" data-t="'+esc(t.test)+'">Uložit</button></div>'+(t.goal!=null?'<button class="glink" data-a="gdel" data-t="'+esc(t.test)+'">Smazat cíl</button>':'')+'</div>';
+  if(t.goal==null)return '<button class="gset" data-a="gedit" data-t="'+esc(t.test)+'">🎯 Nastavit cíl na sezónu</button>';
+  var done=t.pb!=null&&(t.low?t.pb<=t.goal:t.pb>=t.goal),pct=gpct(t);
+  var left=t.pb!=null&&!done?Math.abs(Math.round((t.pb-t.goal)*100)/100):null;
+  return '<div class="goal'+(done?' ok':'')+'">'+ring(pct,pct+'%','',done)+'<div><b>🎯 Cíl '+nf(t.goal)+u+'</b><span>'+(done?'splněno 🎉':left!=null?'zbývá '+nf(left)+u:'zatím bez měření')+'</span><button class="glink" data-a="gedit" data-t="'+esc(t.test)+'">změnit</button></div></div>'}
+
+function addForm(){var av=TS.available||[];return '<div class="card addf"><div class="lab" style="margin-top:0">Zapsat výsledek</div><select id="at">'+av.map(function(a){return '<option data-u="'+esc(a.u)+'">'+esc(a.test)+'</option>'}).join('')+'</select><div class="ga2"><input type="date" id="ad" value="'+I.today+'" max="'+I.today+'"><input type="text" inputmode="decimal" id="av" placeholder="výsledek"></div><div class="ga2"><button class="gbtn" style="flex:1" data-a="asave">Uložit</button><button class="glink" data-a="acancel">Zrušit</button></div><p class="foot" style="margin:6px 0 0">Zapisuj jen naměřené výsledky. Trenér je uvidí u sebe v testech.</p></div>'}
+function confetti(){var e=document.createElement('div');e.className='conf';for(var i=0;i<40;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=['#c8371e','#ffd84a','#2f7a3d','#2f6fd6','#d6336c'][i%5];s.style.animationDelay=(Math.random()*.4)+'s';e.appendChild(s)}document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
+function setGoal(test,val){run('apiSetGoal',KEY,test,val).then(function(r){var t=TS.tests.filter(function(x){return x.test===test})[0];if(t)t.goal=r.goal;else TS.tests.push({test:test,u:'',low:false,pb:null,hist:[],goal:r.goal});GEDIT='';draw()}).catch(function(m){alertBox(m)})}
+function alertBox(m){var e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
+/* ---------- deníky ostatních ---------- */
+var ACTK={'SPLNĚNO':0,'SAMA SPLNĚNO':1,'SPLNĚNO ČÁSTEČNĚ':2,'NESPLNĚNO':3,'VOLNO':4,'ZÁVOD':5},ACTS={'SPLNĚNO':'✓','SAMA SPLNĚNO':'✓','SPLNĚNO ČÁSTEČNĚ':'½','NESPLNĚNO':'✗','VOLNO':'–','ZÁVOD':'Z'};
+function drawGroup(){
+  var h=head();if(!gmon)gmon=monday(I.today);
+  h+='<div class="nav"><button data-gw="-7" aria-label="Předchozí týden">‹</button><div>'+dm(gmon)+' – '+dm(add(gmon,6))+'</div><button data-gw="7" aria-label="Další týden">›</button></div>';
+  var G=GR[gmon];
+  if(!G){h+='<p class="foot">Načítám deníky ostatních…</p>';document.getElementById('app').innerHTML=h;var m0=gmon;run('apiGroup',KEY,m0).then(function(r){GR[m0]=r;if(TAB==='skupina')draw()}).catch(function(m){GR[m0]={people:[],err:m};if(TAB==='skupina')draw()});return}
+  if(G.err){h+='<div class="err">'+esc(G.err)+'</div>';document.getElementById('app').innerHTML=h;return}
+  var mine={name:'Ty',days:weekOf(gmon).days,me:true},P=[mine].concat(G.people||[]);
+  h+='<div class="card"><div class="gw"><span></span>'+DN.map(function(n,i){return '<b>'+n+'<br>'+fromIso(add(gmon,i)).getDate()+'.</b>'}).join('');
+  P.forEach(function(p,pi){h+='<span>'+esc(p.name)+'</span>';for(var i=0;i<7;i++){var s=add(gmon,i),x=p.days.filter(function(q){return q.iso===s})[0],k=x&&x.act?ACTK[x.act]:null,id=pi+'|'+s;
+    h+='<button class="gc'+(k!=null?' k'+k:'')+(p.me?' me':'')+(gsel===id?' on':'')+'" data-gc="'+id+'">'+(x&&x.act?ACTS[x.act]||'•':'')+'</button>'}});
+  h+='</div><p class="foot" style="margin:8px 0 0">✓ splněno · ½ částečně · ✗ nesplněno · – volno · Z závod. Ťukni na políčko a uvidíš trénink.</p></div>';
+  if(gsel){var pr=gsel.split('|'),p=P[+pr[0]],ds=pr[1],x=p&&p.days.filter(function(q){return q.iso===ds})[0];
+    h+='<div class="card gdet" id="gdet"><div class="dh"><h2 style="font-size:18px">'+esc(p?p.name:'')+' · '+DN[wd(ds)]+' '+dm(ds)+'</h2></div>';
+    if(!x)h+='<div class="mute">Tenhle den v deníku není.</div>';
+    else{h+=(x.focus?'<div class="foc">'+esc(x.focus)+'</div>':'')+(x.plan?'<div class="plan">'+esc(x.plan)+'</div>':(x.hidden?'<div class="mute">Trénink zatím trenér neuvolnil.</div>':'<div class="mute">Trénink není zapsaný.</div>'));
+      h+='<p style="margin:10px 0 0"><b>'+(x.act?esc(LAB[x.act]||x.act):'<span class="mute">zatím nevyplněno</span>')+'</b>'+(x.min!==''&&x.min!=null?' · '+x.min+' min':'')+(x.rpe!==''&&x.rpe!=null?' · náročnost '+x.rpe+'/10':'')+'</p>'}
+    h+='</div>'}
+  var sum=P.map(function(p){var n=0,m=0;p.days.forEach(function(x){if(ACTK[x.act]!=null&&ACTK[x.act]!==3&&ACTK[x.act]!==4)n++;m+=Number(x.min)||0});return {name:p.name,n:n,m:m}});
+  h+='<div class="lab">Tento týden</div><div class="card rec">'+sum.map(function(z){return '<div><b>'+esc(z.name)+'</b><span>'+z.n+'× · '+z.m+' min</span></div>'}).join('')+'</div>';
+  h+='<p class="foot">Vidíte navzájem jen trénink, jak proběhl, minuty a náročnost. Poznámky, spánek a ranní stav vidí jen trenér.</p>';
+  document.getElementById('app').innerHTML=h;
+}
+/* ---------- zpětná vazba k aplikaci ---------- */
+function drawFb(){
+  var h=head();
+  h+='<div class="card"><div class="lab" style="margin-top:0">Napiš trenérovi k aplikaci</div><div class="fbt">'+['Nefunguje','Chci změnit','Nápad','Líbí se mi'].map(function(t){return '<button class="'+(fbType===t?'on':'')+'" data-fbt="'+t+'">'+t+'</button>'}).join('')+'</div>'+
+    '<textarea id="fbx" placeholder="'+({'Nefunguje':'Co přesně nejde? Kdy se to stalo?','Chci změnit':'Co bys chtěl(a) jinak?','Nápad':'Co by ti v deníku pomohlo?','Líbí se mi':'Co ti vyhovuje?'}[fbType])+'"></textarea>'+
+    '<button class="addt" style="margin:8px 0 0" data-a="fbsend">Poslat trenérovi</button><p class="foot" style="margin:6px 0 0">Uloží se k trenérovi do deníku. Klidně piš i drobnosti.</p></div>';
+  if(FB===null){h+='<p class="foot">Načítám, co už jsi poslal(a)…</p>';document.getElementById('app').innerHTML=h;run('apiFeedbackList',KEY).then(function(r){FB=r;if(TAB==='napady'){var keep=(document.getElementById('fbx')||{}).value||'';draw();var fx=document.getElementById('fbx');if(fx)fx.value=keep}}).catch(function(){FB=[]});return}
+  if(FB.length)h+='<div class="lab">Už jsi poslal(a)</div><div class="card">'+FB.map(function(f){return '<div class="fbi"><small>'+esc(f.type)+' · '+(/^\d{4}-/.test(f.at)?dm(f.at):esc(f.at))+'</small><p>'+esc(f.text)+'</p>'+(f.reply?'<div class="rp"><b>Trenér</b>'+esc(f.reply)+'</div>':'')+'</div>'}).join('')+'</div>';
+  document.getElementById('app').innerHTML=h;
+}
+
+var PST={'ČEKÁ':['w','čeká na trenéra'],'SCHVÁLENO':['ok','schváleno'],'UPRAVENO':['ok','trenér upravil a schválil'],'VRÁCENO':['no','vráceno']};
+function propCard(){var L=(I.proposals||[]).filter(function(p){return p.iso===sel}),h='';
+  L.forEach(function(p){var st=PST[p.state]||PST['ČEKÁ'];h+='<div class="pi"><b>'+esc(p.type)+'<span class="pst '+st[0]+'">'+st[1]+'</span></b>'+esc(p.text)+(p.min!==''||p.rpe!==''?'<br><small>'+(p.min!==''?p.min+' min':'')+(p.min!==''&&p.rpe!==''?' · ':'')+(p.rpe!==''?'náročnost '+p.rpe:'')+'</small>':'')+(p.reply?'<div class="prep"><b>Trenér:</b> '+esc(p.reply)+'</div>':'')+'</div>'});
+  return h?'<div style="margin-top:10px">'+h+'</div>':''}
+function NP(n){var o={chg:'',pain:[],rest:[]};String(n||'').split('\n').forEach(function(l){var m;if((m=l.match(/^Změna:\s*(.*)$/)))o.chg=m[1];else if((m=l.match(/^Bolest:\s*(.*)$/)))o.pain=m[1].split(/,\s*/).filter(Boolean);else o.rest.push(l)});o.rest=o.rest.join('\n').replace(/^\n+|\n+$/g,'');return o}
+function NJ(o){return [o.chg?'Změna: '+o.chg:'',o.pain.length?'Bolest: '+o.pain.join(', '):'',o.rest].filter(Boolean).join('\n')}
+function chgSplit(n){var o=NP(n);return [o.chg,o.rest]}
+function painSplit(n){var o=NP(n);return [o.pain,o]}
+function painJoin(L,o){o.pain=L;return NJ(o)}
+var PAINS=['Kotník','Lýtko','Achilovka','Koleno','Zadní stehno','Přední stehno','Tříslo / kyčel','Záda','Rameno','Jinde'],VOLX={};
+function propForm(){PTYPE='Vlastní trénink';var h='<div class="prop2">';
+  h+='<div class="lab" style="margin-top:0">Co jsi dělal(a) místo plánu</div><textarea id="ptext" placeholder="'+(PTYPE==='Změna plánu'?'např. místo 6×200 m jen 4×200 m, bolelo lýtko':PTYPE==='Závod'?'např. Hala Praha, 60 m, 8,12 s':'např. doma posilka: dřep 3×10, výpady 3×8, core 15′')+'"></textarea>';
+  h+='<div class="lab">Délka (minuty)</div><div class="quick">'+[30,45,60,75,90,120].map(function(m){return '<button class="'+(PMIN===m?'on':'')+'" data-pm="'+m+'">'+m+'</button>'}).join('')+'</div>';
+  h+='<div class="lab">Náročnost</div><div class="scale">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button class="'+(PRPE===n?'on':'')+'" data-pr="'+n+'">'+n+'</button>'}).join('')+'</div>';
+  h+='<div class="ga2" style="margin-top:12px"><button class="gbtn" style="flex:1" data-a="psend">Poslat trenérovi ke schválení</button><button class="glink" data-a="pclose">Zrušit</button></div><p class="foot" style="margin:6px 0 0">Do deníku se to zapíše, až to trenér schválí.</p></div>';
+  return h}
+function save(f,msg){
+  var s=sel,x=day(s);for(var k in f)x[k]=f[k];draw();
+  var sv=document.getElementById('sv');if(sv){sv.className='saved';sv.textContent='Ukládám…'}
+  run('apiSave',KEY,s,f).then(function(r){ST=null;GR={};var i=W.days.indexOf(day(s));if(i>=0)W.days[i]=r;if(I.rows){var j=I.rows.map(function(q){return q.iso}).indexOf(s);if(j>=0)I.rows[j]=r}I.missing=I.missing.filter(function(m){return m!==s||!r.act});refreshTodo(s,r);if(sel===s){draw();var e=document.getElementById('sv');if(e){e.className='saved ok';e.textContent='Uloženo do deníku ✓'}}}).catch(function(m){var e=document.getElementById('sv');if(e){e.className='saved err';e.textContent='Neuloženo: '+m}});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if(d.w){go(add(mon,+d.w));return}
+  if(d.a==='popen'){PROP=true;PMIN='';PRPE='';if(day(sel).act){save({act:''})}else draw();var pt=document.getElementById('ptext');if(pt)pt.focus();return}
+  if(d.a==='pclose'){PROP=false;draw();return}
+  if(d.pt){var kt=(document.getElementById('ptext')||{}).value||'';PTYPE=d.pt;draw();document.getElementById('ptext').value=kt;return}
+  if(d.pm){var km=(document.getElementById('ptext')||{}).value||'';PMIN=PMIN===+d.pm?'':+d.pm;draw();document.getElementById('ptext').value=km;return}
+  if(d.pr){var kr=(document.getElementById('ptext')||{}).value||'';PRPE=PRPE===+d.pr?'':+d.pr;draw();document.getElementById('ptext').value=kr;return}
+  if(d.a==='psend'){var tx=document.getElementById('ptext').value.trim();if(tx.length<3){alertBox('Napiš, co jsi trénoval(a).');return}b.disabled=true;b.textContent='Posílám…';
+    run('apiPropose',KEY,sel,{type:PTYPE,text:tx,min:PMIN,rpe:PRPE}).then(function(r){I.proposals=r;PROP=false;draw();alertBox('Posláno trenérovi ✓')}).catch(function(m){b.disabled=false;b.textContent='Poslat trenérovi ke schválení';alertBox(m)});return}
+  if(d.a==='look'){LOOK=!LOOK;draw();return}
+  if(d.theme){pref('theme',d.theme);applyLook();draw();return}
+  if(d.big){pref('big',d.big);applyLook();draw();return}
+  if(d.pain){var px=day(sel),pc=painSplit(px.note),L=pc[0].slice(),ix=L.indexOf(d.pain);if(d.pain==='ne')L=[];else if(ix>=0)L.splice(ix,1);else L.push(d.pain);save({note:painJoin(L,pc[1])});return}
+  if(d.a==='voltr'){VOLX[sel]=1;draw();return}
+  if(d.a==='volok'){save({act:'VOLNO'});return}
+  if(d.a==='seen'){pref('seen',d.k);draw();return}
+  if(d.a==='addt'){ADD=true;draw();return}
+  if(d.a==='acancel'){ADD=false;draw();return}
+  if(d.a==='asave'){var tn=document.getElementById('at').value,ad=document.getElementById('ad').value,av=document.getElementById('av').value.trim();if(!av){alertBox('Napiš výsledek.');return}
+    var old=TS.tests.filter(function(x){return x.test===tn})[0],num=Number(av.replace(',','.')),isPb=old&&old.pb!=null&&(old.low?num<old.pb:num>old.pb);
+    b.disabled=true;b.textContent='Ukládám…';run('apiAddTest',KEY,tn,ad,av).then(function(r){TS=r;ADD=false;draw();if(isPb){confetti();alertBox('🎉 Nový osobák!')}else alertBox('Zapsáno ✓')}).catch(function(m){b.disabled=false;b.textContent='Uložit';alertBox(m)});return}
+  if(d.a==='gedit'){GEDIT=d.t;draw();var gi=document.getElementById('gval');if(gi)gi.focus();return}
+  if(d.a==='gsave'){var gv=document.getElementById('gval').value.trim();if(!gv){alertBox('Napiš cíl.');return}setGoal(d.t,gv);return}
+  if(d.a==='gdel'){setGoal(d.t,'');return}
+  if(d.a==='gadd'){var tn=document.getElementById('gnew').value,av=(TS.available||[]).filter(function(a){return a.test===tn})[0]||{};TS.tests.push({test:tn,u:av.u||'',low:!!av.low,pb:null,hist:[],goal:null});GEDIT=tn;draw();return}
+  if(d.tab){TAB=d.tab;draw();scrollTo(0,0);return}
+  if(d.gw){gmon=add(gmon,+d.gw);gsel=null;draw();return}
+  if(d.gc){gsel=d.gc;draw();var gd=document.getElementById('gdet');if(gd)gd.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(d.fbt){fbType=d.fbt;var keep=(document.getElementById('fbx')||{}).value||'';draw();var fx=document.getElementById('fbx');if(fx){fx.value=keep}return}
+  if(d.a==='fbsend'){var tx=document.getElementById('fbx').value.trim();if(tx.length<2){alertBox('Napiš aspoň pár slov.');return}b.disabled=true;b.textContent='Posílám…';
+    run('apiFeedback',KEY,fbType,tx).then(function(r){FB=r;draw();alertBox('Díky, trenér to uvidí ✓')}).catch(function(m){b.disabled=false;b.textContent='Poslat trenérovi';alertBox(m)});return}
+  if(d.per!=null&&d.per!==undefined&&b.closest('.per')){STd=+d.per;draw();return}
+  if(d.go){if(day(d.go)){sel=d.go;focusNext=d.f||'';draw()}else go(d.go,d.f);return}
+  if(d.d){sel=d.d;draw();return}
+  if(d.act){var wasOwn=PROP;PROP=false;save({act:day(sel).act===d.act&&!wasOwn?'':d.act});return}
+  if(d.min){save({min:+d.min});return}
+  if(d.rpe){save({rpe:+d.rpe});return}
+  if(d.mo){save({morning:+d.mo});return}
+  if(d.sl){save({sleep:+d.sl});return}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='min')save({min:t.value===''?'':+t.value});
+  if(t.id==='sleep')save({sleep:t.value===''?'':+t.value});
+  if(t.id==='note'){var on=NP(day(sel).note);on.rest=t.value.trim();var nn=NJ(on);if(nn!==day(sel).note)save({note:nn})}
+  if(t.id==='chg'){var oc=NP(day(sel).note);oc.chg=t.value.trim();var nc=NJ(oc);if(nc!==day(sel).note)save({note:nc})}
+});
+start();
+</script></body></html>
