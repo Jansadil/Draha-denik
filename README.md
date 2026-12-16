@@ -31,7 +31,7 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 ## Deník atleta – co umí
 
 - Trénink dne od trenéra (podle nastavení viditelnosti), zápis „Jak to proběhlo“ (Splněno / Částečně – co jsem změnil / Nesplněno / Šel jsem svoje → ke schválení trenérovi), minuty, náročnost, ranní stav, spánek, bolest (tlačítka), poznámka, den volna jedním ťukem.
-- Vzkazy od trenéra, Můj přehled (statistiky bez žebříčků – záměrně žádné srovnávání atletů), testy a cíle, záložka Ostatní (jen trénink a aktivita, bez poznámek/spánku).
+- Vzkazy od trenéra, Můj přehled (statistiky bez žebříčků – záměrně žádné srovnávání atletů), testy a cíle, záložka Skupina (jen trénink a aktivita, bez poznámek/spánku).
 
 ## Jak to v ukázce funguje technicky (a co je potřeba nahradit)
 

@@ -400,9 +400,12 @@ function initFor_(a) {
   var missing = todo.filter(function (m) { return m.miss.indexOf('trénink') >= 0; }).map(function (m) { return m.iso; });
   /* série: kolik dní v řadě (do včerejška) má vyplněnou aktivitu */
   var streak = 0;
+  var grace = addDays_(t, -1); /* včerejšek může být ještě nevyplněný */
   for (var i = rows.length - 1; i >= 0; i--) {
     if (rows[i].iso >= t) continue;
-    if (String(rows[i].v[3] || '').trim()) streak++; else break;
+    if (String(rows[i].v[3] || '').trim()) streak++;
+    else if (rows[i].iso === grace && !streak) continue;
+    else break;
   }
   var month = t.slice(0, 7), mins = 0, ses = 0, done = 0, all = 0, sl = [], wk = addDays_(t, -6), wmin = 0;
   rows.forEach(function (x) {
@@ -908,7 +911,7 @@ var TIPS=[
 var ABBR=[[/\bRV\b/,'RV = rychlostní vytrvalost (delší úseky rychle)'],[/\bABC\b/,'ABC = běžecká abeceda (skipink, zakopávání…)'],[/\btempo|tempov/i,'tempo = svižně, ale ne naplno (asi 70–80 %)'],[/letmo/i,'letmo = úsek s rozběhem, měří se až v plné rychlosti'],[/\bOV\b/,'OV = obecná vytrvalost (klidný běh)'],[/\bp\.\s*\d/,'p. 3′ = pauza 3 minuty mezi úseky'],[/\d\s*x\s*\(/,'2x(4x300 m) = 2 série po 4 úsecích'],[/plyo/i,'plyo = plyometrie, odrazová cvičení'],[/core/i,'core = zpevnění středu těla'],[/fartlek/i,'fartlek = souvislý běh se střídáním rychlosti'],[/stupňovan/i,'stupňované = od pomalého po rychlé, ne naplno'],[/RPE/i,'RPE = jak náročné to má být (1–10)']];
 function abbrFor(x){var t=(x.focus||'')+' '+(x.plan||'');return ABBR.filter(function(a){return a[0].test(t)}).map(function(a){return a[1]})}
 function tipFor(x){var txt=(x.focus||'')+' '+(x.plan||'');for(var i=0;i<TIPS.length;i++)if(TIPS[i][0].test(txt))return TIPS[i][1];return ''}
-function tabs(){return '<div class="tabs">'+[['den','Deník'],['prehled','Přehled'],['testy','Testy'],['skupina','Ostatní'],['napady','Nápady']].filter(function(t){return t[0]!=='skupina'||I.showGroup!==false}).map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
+function tabs(){return '<div class="tabs">'+[['den','Deník'],['prehled','Přehled'],['testy','Testy'],['skupina','Skupina'],['napady','Nápady']].filter(function(t){return t[0]!=='skupina'||I.showGroup!==false}).map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
 function head(){return '<div class="top"><h1>Deník</h1><div class="who"><b>'+esc(I.name)+'</b> · '+dm(I.today)+'</div><button class="gear" data-a="look" aria-label="Nastavení">⋯</button></div>'+(LOOK?lookBox():'')+tabs()}
 var LOOK=false,ACCS=['#c8371e','#2f6fd6','#1f9d6b','#8a4fd8','#e0761b','#d6336c','#141210'];
 function pref(k,v){try{if(v===undefined)return localStorage.getItem('dk.'+k);localStorage.setItem('dk.'+k,v)}catch(e){return null}}

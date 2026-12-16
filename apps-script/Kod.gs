@@ -223,9 +223,12 @@ function initFor_(a) {
   var missing = todo.filter(function (m) { return m.miss.indexOf('trénink') >= 0; }).map(function (m) { return m.iso; });
   /* série: kolik dní v řadě (do včerejška) má vyplněnou aktivitu */
   var streak = 0;
+  var grace = addDays_(t, -1); /* včerejšek může být ještě nevyplněný */
   for (var i = rows.length - 1; i >= 0; i--) {
     if (rows[i].iso >= t) continue;
-    if (String(rows[i].v[3] || '').trim()) streak++; else break;
+    if (String(rows[i].v[3] || '').trim()) streak++;
+    else if (rows[i].iso === grace && !streak) continue;
+    else break;
   }
   var month = t.slice(0, 7), mins = 0, ses = 0, done = 0, all = 0, sl = [], wk = addDays_(t, -6), wmin = 0;
   rows.forEach(function (x) {
