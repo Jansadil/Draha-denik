@@ -131,7 +131,7 @@ input,select,textarea,option{color:var(--ink);background-color:var(--panel)}inpu
 .lsub{font-size:13px;font-weight:700;margin:4px 0 0}.lsub small{font-weight:400;opacity:.65;margin-left:4px}
 .tk .tkr{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.tk .tkr b{display:block;font-size:14px}.tk .tkr small{opacity:.65;font-size:12px}.tkv{text-align:right}.tk svg.ring{width:44px;height:44px}.tk .glink{margin-top:8px}
 .rgo{background:none;border:0;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0}.rgo em{font-style:normal;font-size:12px;opacity:.7}.rgo em.bc{color:var(--acc,#494fdf);opacity:1}.gbtn.wide{width:100%;margin-top:6px}.gaf{display:grid;gap:8px;margin-top:6px}.gaf select{font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.ssn .mrow{display:grid;grid-template-columns:78px 1fr;gap:2px 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;color:inherit;font:inherit}.ssn .mrow span{font-size:13px;opacity:.7}.ssn .mrow b{font-size:15px}.ssn .mrow b i{font-weight:400;opacity:.55}.ssn .mrow em{grid-column:2;font-style:normal;font-size:12px;color:var(--acc,#494fdf)}.ssn .mrow.ed{grid-template-columns:1fr}.ssn .mrow.ed input{font-size:16px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ssn .mrow{display:grid;grid-template-columns:60px 1fr;border-radius:0!important;gap:2px 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;color:inherit;font:inherit}.ssn .mrow span{font-size:13px;opacity:.7}.ssn .mrow b{font-size:15px}.ssn .mrow b i{font-weight:400;opacity:.55}.ssn .mrow em{grid-column:2;font-style:normal;font-size:12px;color:var(--acc,#494fdf)}.ssn .mrow.ed{grid-template-columns:1fr}.ssn .mrow.ed input{font-size:16px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .rc{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.rc:last-child{border-bottom:0}.rc b{display:block;font-size:14px}.rc small{font-size:12px;opacity:.65}.rc.up .rcd b{color:var(--acc,#494fdf)}.pbt{font-size:12px;color:#3fbf7f}
 :root:root:root{--bg:#f4f4f4;--panel:#fff;--ink:#171a1d;--mute:#6b6f76;--line:#e3e3e6;--acc:#494fdf;--accs:#e9eafc;--off:#ebebee;--ok:#1f8a4c;--okbg:#e4f4ea;--no:#d32f3f;--nobg:#fde7e9}
 @media(prefers-color-scheme:dark){:root:root:root:not([data-theme=light]){--bg:#000;--panel:#161719;--ink:#f8f8f8;--mute:#8e9096;--line:#2a2c30;--acc:#6a70ff;--accs:#1d1f3d;--off:#1f2125;--ok:#5fd08e;--okbg:#11291b;--no:#ff7a84;--nobg:#34151a}}
@@ -166,7 +166,7 @@ var q=[['Odesláno','Atlet','Den tréninku','Typ','Trénink (napsal atlet)','Dé
 var fbs=[['Kdy','Atlet','Typ','Text','Odpověď trenéra'],[dd('2026-12-14'),DM.me,'Nefunguje','Včera mi nešlo uložit spánek s čárkou.','Díky, opraveno.']];
 var sheets=DM.tabs.map(function(t){return mkSheet(t,SAVED&&SAVED[t]?SAVED[t].map(function(r){return (r||[]).map(rv)}):mkRows(t))});
 sheets.push(mkSheet('Přístupy',[['A','B','C','D'],[DM.me,'abcdef0123456789abcd','','ANO']]));
-sheets.push(mkSheet('Závody (z Drázy)',DM.races),mkSheet('Cíle',SAVED&&SAVED.g?SAVED.g.map(function(r){return (r||[]).map(rv)}):DM.goals),mkSheet('Rekordy (z plánu)',DM.rek),mkSheet('Ke schválení',SAVED&&SAVED.q?SAVED.q.map(function(r){return (r||[]).map(rv)}):q),mkSheet('Zpětná vazba',SAVED&&SAVED.f?SAVED.f.map(function(r){return (r||[]).map(rv)}):fbs));
+sheets.push(mkSheet('Závody (z Dráhy)',DM.races),mkSheet('Cíle',SAVED&&SAVED.g?SAVED.g.map(function(r){return (r||[]).map(rv)}):DM.goals),mkSheet('Rekordy (z plánu)',DM.rek),mkSheet('Ke schválení',SAVED&&SAVED.q?SAVED.q.map(function(r){return (r||[]).map(rv)}):q),mkSheet('Zpětná vazba',SAVED&&SAVED.f?SAVED.f.map(function(r){return (r||[]).map(rv)}):fbs));
 window.__applyPlan=function(P){var ti=FI(T);sheets.forEach(function(sh){var n=sh.getName().split(' ')[0],pl=P[n];if(!pl||DM.tabs.indexOf(sh.getName())<0)return;var L=sh.getLastRow();var V=sh.getRange(1,1,L,4).getValues();
  for(var r=1;r<L;r++){var d=V[r][0];if(!(d instanceof Date))continue;var iso=FI(d),x=pl[iso];if(!x)continue;if(iso<ti&&V[r][3])continue;if(V[r][2]==='nechodí')continue;sh.getRange(r+1,2,1,2).setValues([[x.focus,x.text]])}})};
 window.__setTests=function(Zv,Lv){var pd=function(x){var m=String(x).match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):x};
@@ -656,12 +656,12 @@ function apiSetMain(k, which, text) {
 }
 
 /* ---------- MOJE ZÁVODY: data přijdou z aplikace Dráha ----------
-   DRÁHA: tady napojit kalendář závodů a výsledky atleta z Drázy (přihlášky, termínovka, výsledky ze svazu).
+   DRÁHA: tady napojit kalendář závodů a výsledky atleta z Dráhy (přihlášky, termínovka, výsledky ze svazu).
    Očekávaný tvar: { source: 'Dráha', upcoming: [{ iso, name, place, events: ['100 m'] }], results: [{ iso, name, event, result, unit, place, pb }] }
-   V ukázce se čte list „Závody (z Drázy)“: Datum | Závod | Místo | Disciplína | Výsledek | Jednotka | Umístění | Osobák (ano) */
+   V ukázce se čte list „Závody (z Dráhy)“: Datum | Závod | Místo | Disciplína | Výsledek | Jednotka | Umístění | Osobák (ano) */
 function apiRaces(k) {
   var a = must_(k), label = a.label.trim(), t = todayIso_(), out = { source: 'Dráha', upcoming: [], results: [] };
-  var sh = SpreadsheetApp.getActive().getSheetByName('Závody (z Drázy)');
+  var sh = SpreadsheetApp.getActive().getSheetByName('Závody (z Dráhy)');
   if (!sh || sh.getLastRow() < 2) return out;
   var up = {};
   sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues().forEach(function (r) {
@@ -1074,12 +1074,12 @@ function cmp(lab,me,g,r,unit,low){
   return '<div class="cmp"><span>'+lab+'</span><b>'+nf(rn(me))+(unit||'')+'</b><small>průměr skupiny '+nf(rn(g))+(unit||'')+'</small></div>'}
 var RACES=null,MEDIT='';
 function seasonCard(){var M=I.mains||{},h='<div class="card ssn"><div class="lab" style="margin-top:0">Moje sezóna</div>';
-  [['hala','🏟️ Hala'],['venku','☀️ Venku']].forEach(function(w){var o=M[w[0]];
+  [['hala','Hala'],['venku','Venku']].forEach(function(w){var o=M[w[0]];
     if(MEDIT===w[0])h+='<div class="mrow ed"><span>'+w[1]+'</span><input type="text" id="mtx" maxlength="140" value="'+esc(o?o.text:'')+'" placeholder="'+(w[0]==='hala'?'např. 60 m pod 7,80 a finále na MČR':'např. 100 m pod 12,40')+'"><div class="ga2"><button class="gbtn" data-a="msave" data-mw="'+w[0]+'">Uložit</button><button class="glink" data-a="mx">Zrušit</button></div></div>';
     else h+='<button class="mrow" data-a="medit" data-mw="'+w[0]+'"><span>'+w[1]+'</span><b>'+(o?esc(o.text):'<i>Napiš svůj hlavní cíl</i>')+'</b>'+(o&&o.coach?'<em>upravil trenér</em>':'')+'</button>'});
   if(!RACES){run('apiRaces',KEY).then(function(r){RACES=r;if(TAB==='prehled')draw()}).catch(function(){RACES={upcoming:[],results:[]}})}
   else{var U=RACES.upcoming||[],Rz=(RACES.results||[]).slice(0,3);
-    h+='<div class="lsub" style="margin-top:12px">Moje závody <small>z Drázy</small></div>';
+    h+='<div class="lsub" style="margin-top:12px">Moje závody <small>z Dráhy</small></div>';
     if(!U.length&&!Rz.length)h+='<p class="foot" style="margin:4px 0 0">Až se v Dráze přihlásíš na závod, objeví se tady.</p>';
     U.slice(0,2).forEach(function(x){var dn=Math.round((fromIso(x.iso)-fromIso(I.today))/864e5);h+='<div class="rc up"><div class="rcd"><b>'+(dn===0?'dnes':dn===1?'zítra':'za '+dn+' dní')+'</b><small>'+dm(x.iso)+'</small></div><div><b>'+esc(x.name)+'</b><small>'+esc(x.place)+' · '+esc(x.events.join(', '))+'</small></div></div>'});
     Rz.forEach(function(x){h+='<div class="rc"><div class="rcd"><small>'+dm(x.iso)+'</small></div><div><b>'+esc(x.event)+' '+esc(x.result)+(x.unit?' '+esc(x.unit):'')+(x.pb?' <span class="pbt">osobák 🎉</span>':'')+'</b><small>'+esc(x.name)+(x.rank?' · '+esc(x.rank)+'. místo':'')+'</small></div></div>'})}

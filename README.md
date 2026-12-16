@@ -16,7 +16,7 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 
 ## Trenérská appka – co umí
 
-- **Rozcestník skupin** (Sprinteři / Skokani / Všechny skupiny). Skupiny se jen vybírají, správa skupin a členů patří do Drázy.
+- **Rozcestník skupin** (Sprinteři / Skokani / Všechny skupiny). Skupiny se jen vybírají, správa skupin a členů patří do Dráhy.
 - **Docházka** po trénincích, **Přehled docházky** (řazení, kopírování do Excelu).
 - **Plán** – týden Po–Ne z tabulky, úprava textu se zapisuje zpět do tabulky.
 - **Atleti**:
@@ -46,7 +46,7 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 
 - **Cíle k testům** si zadává atlet v deníku (Testy → Moje cíle na sezónu → „+ Přidat cíl“). Trenér je vidí na kartě atleta a může je upravit, atlet pak vidí „upravil trenér“. Ukládá se do listu „Cíle“ (Atlet | Test | Cíl | Nastaveno | Kdo nastavil).
 - **Hlavní cíle sezóny** (Hala / Venku, volný text) jsou nahoře v Přehledu atleta. Ve stejném listu „Cíle“ jsou to řádky s testem „Hlavní cíl – hala“ / „Hlavní cíl – venku“ (API `apiSetMain`).
-- **Moje závody** jsou připravené na napojení z Drázy: `apiRaces` v `Kod.gs` vrací `{ upcoming: [{iso, name, place, events}], results: [{iso, name, event, result, unit, rank, pb}] }`. V ukázce čte list „Závody (z Drázy)“ se smyšlenými závody. **Dráha sem dodá vlastní kalendář přihlášek a výsledky.**
+- **Moje závody** jsou připravené na napojení z Dráhy: `apiRaces` v `Kod.gs` vrací `{ upcoming: [{iso, name, place, events}], results: [{iso, name, event, result, unit, rank, pb}] }`. V ukázce čte list „Závody (z Dráhy)“ se smyšlenými závody. **Dráha sem dodá vlastní kalendář přihlášek a výsledky.**
 
 ## Spuštění
 

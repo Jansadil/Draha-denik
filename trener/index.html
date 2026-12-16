@@ -264,7 +264,7 @@ textarea{min-height:150px;resize:vertical}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.tb i{display:block;width:78%;background:var(--acc);opacity:.55;border-radius:4px 4px 0 0}.tb.now i{opacity:1}
 .tb b{font-size:9px;font-weight:700;color:var(--ink);writing-mode:vertical-rl;transform:rotate(180deg);margin-bottom:3px;white-space:nowrap}.tb span{font-size:9px;color:var(--mute);margin-top:3px;white-space:nowrap}
 .tch2{width:100%;height:auto;display:block;margin:6px 0 2px}
-/* ---------- barvy Drázy ---------- */
+/* ---------- barvy Dráhy ---------- */
 :root{--bg:light-dark(#f4f4f4,#000);--panel:light-dark(#fff,#161719);--ink:light-dark(#171a1d,#f8f8f8);--mute:light-dark(#6b6f76,#8e9096);--line:light-dark(#e3e3e6,#2a2c30);
 --acc:light-dark(#494fdf,#6a70ff);--accs:light-dark(#e9eafc,#1d1f3d);--off:light-dark(#ebebee,#1f2125);--red:#e23b4a;
 --ok:light-dark(#1f8a4c,#5fd08e);--okbg:light-dark(#e4f4ea,#11291b);--no:light-dark(#d32f3f,#ff7a84);--nobg:light-dark(#fde7e9,#34151a);--warn:light-dark(#9a6400,#f0bf5a);--warnbg:light-dark(#fdf1d8,#2e2410)}
@@ -1692,14 +1692,14 @@ function profView(n){
   let h=`<div class="nav"><button data-a="pback" aria-label="Zpět">‹</button><div class="navc"><b>${esc(n)}</b><small>karta atleta</small></div><span></span></div>`;
   if(ns)h+=`<button class="card pask" data-ksub="od"><b>${ns} ${ns===1?'zápis čeká':'zápisy čekají'} na schválení</b><span class="kchev">›</span></button>`;
   h+=`<div class="row2 pbtn">${t?`<button class="ghost" data-dath="${esc(t)}">Deník atleta</button><button class="ghost" data-dstat="${esc(t)}">Statistiky</button>`:''}</div>`;
-  {const G=goalsOf(n);h+=`<div class="sub">Cíle sezóny</div><div class="card gsz">${[['_hala','🏟️ Hala'],['_venku','☀️ Venku']].map(([k,l])=>GED===k?`<div class="gszr ed"><span>${l}</span><input type="text" id="gedv" value="${esc(G[k]||'')}" maxlength="140"><div class="row2"><button class="pri" data-gsv="${k}">Uložit</button><button class="ghost" data-a="gedx">Zrušit</button></div></div>`:`<button class="gszr" data-ged="${k}"><span>${l}</span><b>${G[k]?esc(G[k]):'<i>atlet zatím nenapsal</i>'}</b>${G['~'+k]?'<em>upraveno trenérem</em>':''}<u>upravit</u></button>`).join('')}<p class="foot" style="margin:6px 0 0">Cíle si zadává atlet v deníku. Ty je tady vidíš a můžeš je upravit.</p></div>`}
+  {const G=goalsOf(n);h+=`<div class="sub">Cíle sezóny</div><div class="card gsz">${[['_hala','Hala'],['_venku','Venku']].map(([k,l])=>GED===k?`<div class="gszr ed"><span>${l}</span><input type="text" id="gedv" value="${esc(G[k]||'')}" maxlength="140"><div class="row2"><button class="pri" data-gsv="${k}">Uložit</button><button class="ghost" data-a="gedx">Zrušit</button></div></div>`:`<button class="gszr" data-ged="${k}"><span>${l}</span><b>${G[k]?esc(G[k]):'<i>atlet zatím nenapsal</i>'}</b>${G['~'+k]?'<em>upraveno trenérem</em>':''}<u>upravit</u></button>`).join('')}<p class="foot" style="margin:6px 0 0">Cíle si zadává atlet v deníku. Ty je tady vidíš a můžeš je upravit.</p></div>`}
   h+=`<div class="sub">Testy a osobní rekordy</div><div class="card">`;
   if(!tst.rec)h+=`<p class="foot" style="margin:0">${tst.busy?'Načítám testy…':'Testy se nenačetly.'}</p>`;
   else if(!T.length)h+=`<p class="foot" style="margin:0">Zatím žádný zapsaný test.</p>`;
   else T.forEach(x=>{const ti=tInfo(x.rs[0].test);
     h+=`<div class="tath"><div class="thd"><div><b>${esc(ti.n)} · ${tFmt(x.pb.v,ti.u)}</b><small>rekord ${dm(x.pb.iso)} ${x.pb.iso.slice(0,4)}${x.imp>0?` · od prvního měření o ${tFmt(x.imp,ti.u)} ${ti.low?'rychlejší':'víc'}`:''}${x.isPb?' · <em class="tpb">poslední = osobák</em>':''}</small></div></div>${tChart(x.rs,ti)}${(()=>{const G=goalsOf(n),k=ti.n,g=G[k];if(GED==='t:'+k)return `<div class="tgoal ed">🎯 Cíl <input type="text" inputmode="decimal" id="gedv" value="${g!=null?String(g).replace('.',','):''}" placeholder="${ti.u==='s'?'např. 12,40':ti.u==='cm'?'např. 245':'např. 62,5'}"> ${esc(ti.u||'')}<button class="pri" data-gsv="t:${esc(k)}">Uložit</button><button class="ghost" data-a="gedx">Zrušit</button></div>`;return `<button class="tgoal" data-ged="t:${esc(k)}">🎯 ${g!=null?`Cíl ${tFmt(g,ti.u)}${G['~'+k]?' · upraveno trenérem':''}`:'Bez cíle'} <u>${g!=null?'upravit':'nastavit'}</u></button>`})()}<div class="thist">${x.rs.slice().reverse().map(r=>`<span${r===x.pb?' class="tpbh"':''}>${dm(r.iso)} ${r.iso.slice(2,4)}: <b>${tFmt(r.v,ti.u)}</b></span>`).join('')}</div></div>`});
   h+=`</div><div class="row2"><button class="ghost" data-a="tnew">Zapsat test</button></div>`;
-  h+=`<div class="sub">Brzy na kartě</div><div class="card"><p class="foot" style="margin:0">Závody a výsledky se napojí z Drázy (stejné jako „Moje závody“ v deníku atleta). Výška, hmotnost a sportovní prohlídka z evidence oddílu.</p></div>`;
+  h+=`<div class="sub">Brzy na kartě</div><div class="card"><p class="foot" style="margin:0">Závody a výsledky se napojí z Dráhy (stejné jako „Moje závody“ v deníku atleta). Výška, hmotnost a sportovní prohlídka z evidence oddílu.</p></div>`;
   return h;
 }
 /* ---------- vykreslení ---------- */

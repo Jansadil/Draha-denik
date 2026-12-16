@@ -54,6 +54,6 @@ Odtrénované dny vidí atlet vždy celé, volno vždy.
 
 `A Atlet | B Test (nebo „Hlavní cíl – hala“ / „Hlavní cíl – venku“) | C Cíl (číslo, u hlavních cílů text) | D Nastaveno | E Kdo nastavil (atlet / trenér)`
 
-## „Závody (z Drázy)“ – jen ukázka, v Dráze nahradit vlastními daty
+## „Závody (z Dráhy)“ – jen ukázka, v Dráze nahradit vlastními daty
 
 `A Datum | B Závod | C Místo | D Disciplína | E Výsledek | F Jednotka | G Umístění | H Osobák (ano) | I Atlet`

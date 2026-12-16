@@ -472,12 +472,12 @@ function apiSetMain(k, which, text) {
 }
 
 /* ---------- MOJE ZÁVODY: data přijdou z aplikace Dráha ----------
-   DRÁHA: tady napojit kalendář závodů a výsledky atleta z Drázy (přihlášky, termínovka, výsledky ze svazu).
+   DRÁHA: tady napojit kalendář závodů a výsledky atleta z Dráhy (přihlášky, termínovka, výsledky ze svazu).
    Očekávaný tvar: { source: 'Dráha', upcoming: [{ iso, name, place, events: ['100 m'] }], results: [{ iso, name, event, result, unit, place, pb }] }
-   V ukázce se čte list „Závody (z Drázy)“: Datum | Závod | Místo | Disciplína | Výsledek | Jednotka | Umístění | Osobák (ano) */
+   V ukázce se čte list „Závody (z Dráhy)“: Datum | Závod | Místo | Disciplína | Výsledek | Jednotka | Umístění | Osobák (ano) */
 function apiRaces(k) {
   var a = must_(k), label = a.label.trim(), t = todayIso_(), out = { source: 'Dráha', upcoming: [], results: [] };
-  var sh = SpreadsheetApp.getActive().getSheetByName('Závody (z Drázy)');
+  var sh = SpreadsheetApp.getActive().getSheetByName('Závody (z Dráhy)');
   if (!sh || sh.getLastRow() < 2) return out;
   var up = {};
   sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues().forEach(function (r) {
