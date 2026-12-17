@@ -20,7 +20,7 @@ Oba soubory jde otevřít i přímo v prohlížeči. Nejlépe v mobilním zobraz
 ### Rozcestník skupin
 Trenér začíná výběrem svých skupin: Sprinteři, Skokani nebo Všechny skupiny dohromady. Všechno další se týká vybrané skupiny. Skupiny a jejich členy spravuje Dráha, Trénink si je jen přebírá.
 
-<img src="obrazky/t2-plan.jpg" width="220"> <img src="obrazky/t3-prehled.jpg" width="220"> <img src="obrazky/t5-schvaleni.jpg" width="220">
+<img src="obrazky/t0-rozcesti.jpg" width="200"> <img src="obrazky/t2-plan.jpg" width="200"> <img src="obrazky/t3-prehled.jpg" width="200"> <img src="obrazky/t5-schvaleni.jpg" width="200">
 
 ### Trenér
 - **Docházka:** po tréninku se jen potvrdí. Předvyplní se podle plánu a podle toho, kdo kdy chodí.
