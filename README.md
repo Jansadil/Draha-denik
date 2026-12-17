@@ -1,5 +1,7 @@
 # Dráha – ukázka trenérské appky a deníku atleta
 
+**Pro IT: začněte souborem [PODKLADY-PRO-IT.md](PODKLADY-PRO-IT.md)** (princip, na co si dát pozor).
+
 Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototypy)**, ne hotový produkt: ukazují, jak má fungovat práce trenéra a atleta s tréninkovým plánem a deníkem.
 
 **Všechna data jsou smyšlená** (jména atletů, plán, deníky, testy). Nejsou tu žádná skutečná osobní data.
@@ -50,8 +52,8 @@ Balíček pro vývojáře aplikace Dráha. Jsou to **funkční ukázky (prototyp
 
 ## Zprávy od trenéra
 
-- V deníku atleta nahoře je karta „Od trenéra“ s posuvným seznamem všech zpráv, nejnovější nahoře (vzkaz ke dni, celková zpětná vazba, schválení zápisu). Nepřečtené jsou zvýrazněné. U každé atlet ťukne ✓ Přečteno nebo reakci 👍 💪 ❤️ ❓, případně „Označit vše jako přečtené“.
-- Reakce se ukládají do listu „Reakce“ (Kdy | Atlet | Klíč zprávy | Datum zprávy | Zpráva | Reakce, API `apiReact`), aby trenér viděl, že atlet zprávu četl. **V Dráze zobrazit reakci u zprávy v trenérské části.**
+- V deníku atleta je vpravo nahoře zvoneček s počtem nepřečtených zpráv. Otevře seznam všech zpráv, nejnovější nahoře (vzkaz ke dni, celková zpětná vazba, schválení zápisu). U každé zprávy jsou tlačítka ✓ Přečteno, ❤️ a 👍 a dole „Označit vše jako přečtené“.
+- Reakce se ukládají do listu „Reakce“ (Kdy | Atlet | Klíč zprávy | Datum zprávy | Zpráva | Reakce, API `apiReact`). Trenér je vidí v Atleti → Od atletů → Reakce na tvoje zprávy.
 
 ## Spuštění
 
