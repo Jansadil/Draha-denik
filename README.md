@@ -81,6 +81,8 @@ Plán se má dál psát tam, kde se trenérům píše nejlépe. Ideálně v **Go
 4. **Přístup rodiče.**
 5. **Propojení s Dráhou** (kapitola 2). V ukázce jsou závody, skupiny a přihlášení jen simulované.
 
+**K zamyšlení: role trenérů.** U skupiny může být víc trenérů, třeba hlavní trenér s asistentem, nebo hlavní trenér přizve dalšího trenéra. Kdo co vidí a smí upravovat (plán, docházka, schvalování, vzkazy), by se mělo nastavovat v Dráze v části **Skupiny**.
+
 ---
 
 ## 5. Na co si dát pozor
