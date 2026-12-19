@@ -94,7 +94,7 @@ function menuSetUrl(quiet) {
 }
 
 /* ---------- rychlý deník: stránka na rychlém webu, data přes doPost ---------- */
-var FAST_DEFAULT = 'https://jansadil.github.io/Draha---denik/denik/';
+var FAST_DEFAULT = 'https://jansadil.github.io/Draha-denik/denik/';
 function fastUrl_() { return props_().getProperty('FAST_URL') || ''; }
 function depId_(url) { var m = String(url || '').match(/\/s\/([A-Za-z0-9_-]{20,})\/exec/); return m ? m[1] : ''; }
 function linkFor_(url, k) {
