@@ -8,7 +8,7 @@
  * výjimka: trenér schválí zápis atleta v listu „Ke schválení“, pak se propíše i do C.
  */
 
-var SKIP = ['Přehled', 'Šablona atleta', 'Rekordy (z plánu)', 'Přístupy', 'Cíle', 'Zpětná vazba', 'Ke schválení'];
+var SKIP = ['Přehled', 'Šablona atleta', 'Rekordy (z plánu)', 'Přístupy', 'Cíle', 'Zpětná vazba', 'Ke schválení', 'Sprint 100 m'];
 var ACT = ['SPLNĚNO', 'SAMA SPLNĚNO', 'SPLNĚNO ČÁSTEČNĚ', 'NESPLNĚNO', 'VOLNO', 'ZÁVOD'];
 var ACCESS = 'Přístupy';
 var COL = { date: 1, focus: 2, plan: 3, act: 4, min: 5, rpe: 6, load: 7, note: 8, morning: 9, sleep: 10, feedback: 11 };
@@ -19,6 +19,8 @@ function onOpen() {
     .addItem('Přístupy atletů: vytvořit / doplnit odkazy', 'setupAccess')
     .addItem('Uvolnit tréninky atletům dopředu…', 'menuRelease')
     .addItem('Změnit adresu webové aplikace…', 'menuSetUrl')
+    .addItem('Rychlý deník: zapnout / změnit…', 'menuFast')
+    .addItem('Rychlý deník: vypnout (zpět na starý)', 'menuFastOff')
     .addSeparator()
     .addItem('Jak poslat odkaz atletovi', 'menuHelp')
     .addToUi();
@@ -54,7 +56,7 @@ function setupAccess() {
   rows.forEach(function (r) {
     if (!r[1]) r[1] = newKey_();
     if (!r[3]) r[3] = 'ANO';
-    r[2] = url ? url + '?k=' + r[1] : '';
+    r[2] = url ? linkFor_(url, r[1]) : '';
   });
   if (rows.length) sh.getRange(2, 1, rows.length, 5).setValues(rows);
   var rule = SpreadsheetApp.newDataValidation().requireValueInList(['ANO', 'NE'], true).build();
@@ -89,6 +91,44 @@ function menuSetUrl(quiet) {
   props_().setProperty('WEBAPP_URL', u);
   if (quiet !== true) { setupAccess(); }
   return u;
+}
+
+/* ---------- rychlý deník: stránka na rychlém webu, data přes doPost ---------- */
+var FAST_DEFAULT = 'https://jansadil.github.io/Draha---denik/denik/';
+function fastUrl_() { return props_().getProperty('FAST_URL') || ''; }
+function depId_(url) { var m = String(url || '').match(/\/s\/([A-Za-z0-9_-]{20,})\/exec/); return m ? m[1] : ''; }
+function linkFor_(url, k) {
+  var f = fastUrl_(), d = depId_(url);
+  return f && d ? f + '?d=' + d + '&k=' + k : url + '?k=' + k;
+}
+function menuFast() {
+  var ui = SpreadsheetApp.getUi();
+  var r = ui.prompt('Rychlý deník', 'Adresa rychlého deníku (nech prázdné pro výchozí):\n' + FAST_DEFAULT + '\nOdkazy v listu Přístupy se přepíšou na nové a staré odkazy budou atlety přesměrovávat.', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  var u = String(r.getResponseText() || '').trim() || FAST_DEFAULT;
+  if (!/^https:\/\//.test(u)) { ui.alert('Adresa musí začínat https://'); return; }
+  if (!/\/$/.test(u) && !/\.html$/.test(u)) u += '/';
+  props_().setProperty('FAST_URL', u);
+  setupAccess();
+}
+function menuFastOff() { props_().deleteProperty('FAST_URL'); setupAccess(); }
+
+/* JSON API pro rychlý deník: POST {fn, args} → {ok, r} */
+function apiMap_() { return { apiInit: apiInit, apiWeek: apiWeek, apiSave: apiSave, apiStats: apiStats, apiTests: apiTests, apiSetGoal: apiSetGoal, apiSetSeason: apiSetSeason, apiAddTest: apiAddTest, apiGroup: apiGroup, apiRaces: apiRaces, apiReact: apiReact, apiFeedbackList: apiFeedbackList, apiFeedback: apiFeedback, apiProposals: apiProposals, apiPropose: apiPropose, apiSprint: apiSprint, apiSprintStart: apiSprintStart, apiSprintEnd: apiSprintEnd }; }
+function doPost(e) {
+  var out;
+  try {
+    var q = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var F = apiMap_()[q.fn];
+    if (!F) throw new Error('Neznámá operace.');
+    out = { ok: true, r: F.apply(null, q.args || []) };
+  } catch (err) { out = { ok: false, e: err && err.message ? err.message : String(err) }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+function redirectPage_(to) {
+  var j = JSON.stringify(to).replace(/</g, '\\u003c');
+  return HtmlService.createHtmlOutput('<meta name="viewport" content="width=device-width,initial-scale=1"><div style="font:17px system-ui;padding:28px;max-width:420px;margin:auto;text-align:center"><p>Deník se přestěhoval na rychlejší adresu.</p><p><a target="_top" href="' + to.replace(/"/g, '&quot;') + '" style="display:inline-block;background:#494fdf;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700">Otevřít deník</a></p><p style="color:#777;font-size:14px">Pak si ho ulož na plochu znovu (Sdílet → Přidat na plochu).</p></div><script>try{window.top.location.href=' + j + '}catch(e){}</script>')
+    .setTitle('Deník').addMetaTag('viewport', 'width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function menuHelp() {
@@ -139,6 +179,8 @@ function doGet(e) {
   if (!a) {
     return HtmlService.createHtmlOutput('<meta name="viewport" content="width=device-width,initial-scale=1"><div style="font:16px system-ui;padding:24px;max-width:420px;margin:auto"><h2>Odkaz neplatí</h2><p>Tenhle odkaz do deníku nefunguje nebo byl vypnutý. Napiš trenérovi o nový.</p></div>').setTitle('Tréninkový deník');
   }
+  var fu = fastUrl_(), dep = depId_(webAppUrl_(false));
+  if (fu && dep && !(e.parameter && e.parameter.stary)) return redirectPage_(fu + '?d=' + dep + '&k=' + k);
   var t = HtmlService.createTemplateFromFile('Denik');
   t.key = k;
   /* data hned v načtené stránce: telefon nečeká na další dotazy na server */
@@ -292,7 +334,7 @@ function apiSave(k, iso, f) {
 }
 
 /* ---------- přehledy pro atleta: srovnání se skupinou (bez jmen) ---------- */
-var PLAN_ID = 'ID_TABULKY_S_PLANEM';
+var PLAN_ID = '1EeCreP27eaAyLz2eipqQXqr7XOjMiENzEVfTE_4MBuo';
 var DONE_ = ['SPLNĚNO', 'SAMA SPLNĚNO', 'SPLNĚNO ČÁSTEČNĚ', 'ZÁVOD'];
 
 function statsOf_(rows, from, to) {
@@ -756,4 +798,85 @@ function decide_(id, state, reply, edits) {
   sh.getRange(r, 9).setValue(state);
   handleDecision_(sh, r);
   return queueList_();
+}
+
+/* ---------- minihra „Sprint na 100 m“ (list „Sprint 100 m“) ----------
+ * Sloupce: A Kdy | B Kdo | C Čas (s) | D Reakce (s) | E Stav (OK / ulitý start / nedoběhl / běží) | F Kdo hraje (atlet / trenér)
+ * Pokus se zapíše už při startu (Stav „běží“), takže zavřít appku uprostřed běhu pokus nevrátí.
+ * Pokusy: 3 denně, +3 když atlet nemá v posledních 7 dnech (bez dneška) žádný den bez zápisu tréninku.
+ * Trenér hraje z trenérské appky a zapisuje do stejného listu (Kdo = „Trenér“).
+ */
+var SPRINT = 'Sprint 100 m', SPRINT_BASE = 3, SPRINT_BONUS = 3, SPRINT_MIN = 7;
+function sprintSheet_(create) {
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(SPRINT);
+  if (!sh && create) {
+    sh = ss.insertSheet(SPRINT);
+    sh.getRange(1, 1, 1, 6).setValues([['Kdy', 'Kdo', 'Čas (s)', 'Reakce (s)', 'Stav', 'Kdo hraje']]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function sprintIso_(x) {
+  if (x instanceof Date) return isoOf_(x);
+  var s = String(x || '').trim(), m = s.match(/^(\d{4})-(\d\d)-(\d\d)/);
+  if (m) return m[0];
+  m = s.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+  return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : '';
+}
+function sprintNum_(x) { var n = typeof x === 'number' ? x : parseFloat(String(x || '').replace(',', '.')); return isFinite(n) ? n : null; }
+function sprintRows_() {
+  var sh = sprintSheet_(false);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().map(function (r, i) {
+    return { row: i + 2, at: r[0], iso: sprintIso_(r[0]), n: String(r[1] || '').trim(), t: sprintNum_(r[2]), st: String(r[4] || '').trim() };
+  });
+}
+function sprintBonus_(a) {
+  var t = todayIso_(), from = addDays_(t, -7), seen = 0, miss = 0;
+  readTab_(a.sheet).forEach(function (x) {
+    if (x.iso < from || x.iso >= t) return;
+    seen++;
+    if (!String(x.v[3] || '').trim()) miss++;
+  });
+  return seen > 0 && miss === 0;
+}
+function sprintState_(a, rows) {
+  var me = a.label.trim(), t = todayIso_(), mon = mondayOf_(t), W = {}, Al = {}, used = 0;
+  rows.forEach(function (r) {
+    if (r.n === me && r.iso === t) used++;
+    if (r.st !== 'OK' || !(r.t >= SPRINT_MIN)) return;
+    if (!(r.n in Al) || r.t < Al[r.n]) Al[r.n] = r.t;
+    if (r.iso >= mon && r.iso <= t && (!(r.n in W) || r.t < W[r.n])) W[r.n] = r.t;
+  });
+  var srt = function (o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (x, y) { return x[1] - y[1]; }); };
+  var bonus = sprintBonus_(a);
+  return { me: me, limit: SPRINT_BASE + (bonus ? SPRINT_BONUS : 0), used: used, bonus: bonus, bonusN: SPRINT_BONUS, pb: Al[me] || null, week: srt(W), all: srt(Al) };
+}
+function apiSprint(k) { return sprintState_(must_(k), sprintRows_()); }
+function apiSprintStart(k) {
+  var a = must_(k), lock = LockService.getDocumentLock(); lock.waitLock(10000);
+  try {
+    var s = sprintState_(a, sprintRows_());
+    if (s.used >= s.limit) throw new Error('Pokusy na dnešek došly. Zítra zase!');
+    var sh = sprintSheet_(true), r = sh.getLastRow() + 1;
+    sh.getRange(r, 1, 1, 6).setValues([[new Date(), a.label.trim(), '', '', 'běží', 'atlet']]);
+    return r;
+  } finally { lock.releaseLock(); }
+}
+function apiSprintEnd(k, row, t, react, st) {
+  var a = must_(k), me = a.label.trim(), lock = LockService.getDocumentLock(); lock.waitLock(10000);
+  try {
+    var sh = sprintSheet_(false);
+    row = Number(row);
+    if (!sh || !(row >= 2) || row > sh.getLastRow()) throw new Error('Pokus nenalezen.');
+    var v = sh.getRange(row, 1, 1, 5).getValues()[0];
+    if (String(v[1]).trim() !== me || String(v[4]) !== 'běží') throw new Error('Pokus už je uložený.');
+    var age = v[0] instanceof Date ? (new Date() - v[0]) / 1000 : 0;
+    st = ['OK', 'ulitý start', 'nedoběhl'].indexOf(st) >= 0 ? st : 'nedoběhl';
+    t = sprintNum_(t); react = sprintNum_(react);
+    /* nesmyslný čas (rychlejší než fyzika hry dovolí nebo delší, než pokus trval) se nepočítá */
+    if (st === 'OK' && (!(t >= SPRINT_MIN) || t > 60 || (age && t > age + 5))) st = 'neplatný';
+    sh.getRange(row, 3, 1, 3).setValues([[st === 'OK' ? Math.round(t * 100) / 100 : '', react != null && react >= 0 && react < 10 ? Math.round(react * 1000) / 1000 : '', st]]);
+  } finally { lock.releaseLock(); }
+  return sprintState_(a, sprintRows_());
 }
